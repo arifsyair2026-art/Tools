@@ -1,0 +1,15 @@
+=== page is panel (0) ===
+=== page tampil - tidak bisa login (0) ===
+
+=== page tampil - bukan panel (1) ===
+http://smkkesehatanbinatama.sch.id/wp-includes/api.php
+
+=== page blank/error (1) ===
+http://blog.meucardapio.ai/wp-includes/BDKR28_1ndvskcs.php
+
+=== page gagal koneksi (perlu diulang) (4) ===
+https://dev.pur-tungsten.com/wp-admin/ZodfkJ.php
+http://bissige-liberale.com/wp-includes/dex.php
+https://darmandr.com/wp-admin/css/colors/light/load-scripts.php
+https://gterahosting.com/wp-admin/css/colors/blue/admin-header.php?p=
+
