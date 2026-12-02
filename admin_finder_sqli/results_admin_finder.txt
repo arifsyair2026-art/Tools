@@ -1,0 +1,10 @@
+# SQLI + ADMFIND v1.3
+# waktu   : 2026-11-29 19:58:08
+# hosts   : 5
+# paths   : wordlist/admin_paths.txt (665 path)
+# rate    : 5.0 req/s per-host
+# target  : 1
+
+#   total=665 wildcard=664 redirect_root=0 weak=0 errors=0 dominant=100%
+https://bsu.ac.th/_admin/
+
