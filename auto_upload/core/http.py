@@ -1,0 +1,44 @@
+# core/http.py
+import random
+import ssl
+import httpx
+
+USER_AGENTS = [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/119.0"
+]
+
+def get_advanced_client(base_url: str, proxy: str = None, custom_headers: dict = None, user_agent: str = None) -> httpx.Client:
+    """Membuat HTTP Client yang tahan banting dan kebal SSL."""
+    
+    # P1-7: Pin UA. Kalau user_agent dikasih, pakai itu. Kalau nggak, pilih acak SATU KALI.
+    ua = user_agent if user_agent else random.choice(USER_AGENTS)
+    
+    headers = {
+        "User-Agent": ua,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.5",
+        "Connection": "keep-alive"
+    }
+    
+    if custom_headers:
+        headers.update(custom_headers)
+
+    # Bypass SSL
+    ssl_context = ssl.create_default_context()
+    ssl_context.check_hostname = False
+    ssl_context.verify_mode = ssl.CERT_NONE
+
+    transport = httpx.HTTPTransport(retries=3, verify=ssl_context)
+    
+    client = httpx.Client(
+        base_url=base_url,
+        headers=headers,
+        transport=transport,
+        proxy=proxy,
+        timeout=20.0,
+        follow_redirects=True
+    )
+    return client

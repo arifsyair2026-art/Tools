@@ -1,0 +1,5 @@
+application/octet-stream
+image/jpeg
+image/png
+image/gif
+text/plain

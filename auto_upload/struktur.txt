@@ -1,0 +1,28 @@
+uploader_tool/
+├── config/
+│   ├── sites.yaml              # Kredensial + endpoint per target
+│   └── schema.py               # Pydantic model
+├── core/
+│   ├── context.py              # ScanContext (carry state antar tahap)
+│   ├── http.py                 # httpx wrapper + SSL bypass + UA pin
+│   ├── browser.py              # Playwright: JS wall & HTML5 validation solver
+│   └── report.py               # JSON/console report writer
+├── stages/
+│   ├── s1_recon.py             # Profil target (phpinfo, dir, autoindex)
+│   ├── s2_auth.py              # Login + JS wall
+│   ├── s3_permission.py        # Sweep act / permission
+│   ├── s4_form_inventory.py    # Inventaris form upload
+│   ├── s5_gates.py             # G-A/B/C
+│   ├── s6_control.py           # Kontrol upload
+│   ├── s7_payload.py           # Payload + varian ekstensi & polyglot
+│   ├── s8_verify.py            # Verifikasi eksekusi (marker dinamis)
+│   └── s9_bypass.py            # Bypass jalur upload & anti IP ban
+├── payloads/
+│   ├── extensions.txt          # Daftar ekstensi (dibaca s7)
+│   ├── content_types.txt       # Daftar content-type (dibaca s7)
+│   └── polyglot.py             # Generator JPEG/PNG + PHP
+├── reports/                    # Output JSON
+├── main.py                     # CLI entry point
+├── mock_server.py              # Server lokal untuk testing (Flask)
+├── requirements.txt            
+└── .env                        # Kredensial (jangan commit)

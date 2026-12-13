@@ -1,0 +1,9 @@
+httpx
+pyyaml
+pydantic
+typer
+selectolax
+playwright
+flask
+python-dotenv
+urllib3
