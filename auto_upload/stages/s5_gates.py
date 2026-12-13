@@ -37,8 +37,8 @@ class S5Gates(BaseStage):
                     time.sleep(min(retry_after, 60)) # Maksimal 60 detik
                 
                 ctx.http_statuses.append(res.status_code) # Rekam status
-                if "Permission denied" in res.text or res.status_code in [403, 404, 429, 500]:
-                    print(f"         [X] G-C GAGAL di form ini (Permission denied / 403). Lanjut form berikutnya...")
+                if "Permission denied" in res.text or res.status_code in [400, 403, 404, 429, 500]:
+                    print(f"         [X] G-C GAGAL di form ini (Status: {res.status_code}). Lanjut form berikutnya...")
                     continue # Coba form berikutnya
                 else:
                     print(f"         [v] G-C LOLOS di form ini!")
