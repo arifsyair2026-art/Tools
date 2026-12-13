@@ -34,19 +34,16 @@ class S2Auth(BaseStage):
         print(f"      [DEBUG] Mengirim data: {masked_payload}")
 
         try:
-            # D-3: Dukungan JSON / Form Login
             if getattr(ctx.target, "login_format", "form") == "json":
                 res = ctx.client.post(ctx.target.login_url, json=payload)
             else:
                 res = ctx.client.post(ctx.target.login_url, data=payload)
             
-            # N-11: Heuristik Super Ketat (Hanya redirect atau logout)
+            # Heuristik Ketat
             res_tree = HTMLParser(res.text)
             login_form_gone = len(res_tree.css("input[type='password']")) == 0
             redirect_internal = res.history and len(res.history) > 0 and res.status_code == 200
             panel_text = res.text.lower()
-            
-            # Cuma percaya kata "logout", "sign out", atau "keluar"
             has_logout = any(w in panel_text for w in ["logout", "sign out", "keluar", "log-out"])
             
             is_http_success = False
@@ -59,6 +56,8 @@ class S2Auth(BaseStage):
                 print("      -> Login BERHASIL! (HTTP Biasa)")
                 ctx.is_authenticated = True
                 ctx.cookies = dict(ctx.client.cookies)
+                # P4-1: Rekam URL panel pasca-login
+                ctx.panel_url = str(res.url)
             else:
                 print(f"      [!] Login HTTP gagal. Mencoba tembus pakai Browser (Playwright)...")
                 
@@ -80,10 +79,11 @@ class S2Auth(BaseStage):
                     for k, v in browser_data["cookies"].items():
                         ctx.client.cookies.set(k, v)
                         
-                    # C-3: Verifikasi URL Akhir Browser
+                    # P4-1: Rekam URL panel pasca-login via Browser
                     final_url = browser_data.get("final_url", "")
-                    print(f"      [~] Memverifikasi URL pasca-login: {final_url}")
+                    ctx.panel_url = final_url
                     
+                    print(f"      [~] Memverifikasi URL pasca-login: {final_url}")
                     verify_res = ctx.client.get(final_url)
                     verify_tree = HTMLParser(verify_res.text)
                     still_login = len(verify_tree.css("input[type='password']")) > 0
