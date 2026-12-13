@@ -1,0 +1,31 @@
+auto_upload/
+├── config/
+│   ├── sites.yaml              
+│   └── schema.py              
+├── core/
+│   ├── context.py             
+│   ├── http.py                
+│   ├── browser.py              
+│   ├── rate_limit.py           
+│   └── report.py               
+├── stages/
+│   ├── s1_recon.py             
+│   ├── s2_auth.py              
+│   ├── s3_permission.py        
+│   ├── s4_form_inventory.py    
+│   ├── s5_gates.py             
+│   ├── s6_control.py           
+│   ├── s7_payload.py           
+│   ├── s8_verify.py            
+│   └── s9_bypass.py            
+├── modes/
+│   ├── op.py                   
+│   └── scan.py                
+├── payloads/
+│   ├── extensions.txt          
+│   ├── content_types.txt
+│   └── polyglot.py            
+├── reports/
+│   └── <target>_<ts>.json
+├── main.py                    
+└── .env                        

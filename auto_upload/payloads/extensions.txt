@@ -1,0 +1,14 @@
+.php
+.php5
+.phtml
+.jpg
+.gif
+.php.jpg
+.jpg.php
+.php7
+.pht
+.phar
+.inc
+.shtml
+.pHp
+.PHP

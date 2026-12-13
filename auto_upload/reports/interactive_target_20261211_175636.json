@@ -1,0 +1,22 @@
+{
+    "target": "Interactive Target",
+    "base_url": "https://snehpad.org",
+    "verdict": "NO-GO",
+    "gates": {
+        "G-C": true,
+        "G-A": false,
+        "G-B": true
+    },
+    "forms": [
+        {
+            "page_url": "https://snehpad.org/admin/product.php",
+            "action_url": "https://snehpad.org/admin/product.php",
+            "method": "POST",
+            "file_fields": [
+                "doc"
+            ]
+        }
+    ],
+    "attempts": [],
+    "evidence": []
+}

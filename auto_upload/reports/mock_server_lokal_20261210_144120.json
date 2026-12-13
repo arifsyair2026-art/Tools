@@ -1,0 +1,31 @@
+{
+    "target": "Mock Server Lokal",
+    "base_url": "http://127.0.0.1:8080",
+    "verdict": "RCE",
+    "gates": {
+        "G-C": true,
+        "G-A": true,
+        "G-B": false
+    },
+    "forms": [
+        {
+            "page_url": "/admin/index.php?act=upload",
+            "action_url": "/admin/upload",
+            "method": "POST",
+            "file_fields": [
+                "file_konten"
+            ]
+        }
+    ],
+    "attempts": [
+        {
+            "filename": "p.php",
+            "url": "http://127.0.0.1:8080/uploads/p.php",
+            "md5": "hash_payload"
+        }
+    ],
+    "evidence": [
+        "phpinfo.php terekspos",
+        "URL: http://127.0.0.1:8080/uploads/p.php | Output: P-1337-Linux-www-data"
+    ]
+}
