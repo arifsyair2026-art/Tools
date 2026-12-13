@@ -5,3 +5,4 @@ __pycache__/
 reports/
 mock_uploads/
 *.json
+*:Zone.Identifier

@@ -61,6 +61,7 @@ def solve_js_wall(login_url: str, username: str, password: str) -> dict:
             print(f"      [!] Browser Error: {e}")
             status = "error"
         finally:
+            final_url = page.url if page else login_url
             browser.close()
             
-    return {"cookies": cookies, "user_agent": user_agent, "status": status}
+    return {"cookies": cookies, "user_agent": user_agent, "status": status, "final_url": final_url}

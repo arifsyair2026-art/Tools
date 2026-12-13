@@ -24,6 +24,7 @@ class ScanContext:
     # Log percobaan
     attempts: List[Dict[str, Any]] = field(default_factory=list)
     evidence: List[str] = field(default_factory=list)
+    http_statuses: List[int] = field(default_factory=list)
     
     # Kesimpulan
     verdict: str = "INCONCLUSIVE"

@@ -7,3 +7,4 @@ playwright
 flask
 python-dotenv
 urllib3
+pytest

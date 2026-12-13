@@ -32,7 +32,10 @@ def run_scan(ctx: ScanContext) -> None:
         except Exception as e:
             print(f"  [!] Error lokal di {stage.name}: {e}")
             ctx.evidence.append(f"Error di {stage.name}: {e}")
-            # Jangan ctx.aborted = True, biarkan stage berikutnya jalan!
+            # Cek kalau error terjadi di s4 dan form kosong
+            if stage.name.startswith("Tahap 4") and not ctx.upload_forms:
+                ctx.verdict = "NO-GO"
+                ctx.aborted = True
             continue
             
     generate_report(ctx)

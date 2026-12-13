@@ -30,7 +30,7 @@ class S6Control(BaseStage):
         
         try:
             res = ctx.client.post(action_url, files=files, data=data_fields, headers=ajax_headers)
-            
+            ctx.http_statuses.append(res.status_code)
             # Cari semua kandidat URL file berekstensi txt/dll di response
             candidates = re.findall(r"""["']?([\w\-/\.%]+\.(?:txt|php\d?|phtml|jpg|png))["']?""", res.text)
             
@@ -49,7 +49,12 @@ class S6Control(BaseStage):
             # 2. Kalau gagal, coba Blind Probing (karena server suka redirect)
             if not stored_url:
                 print("      [~] Kandidat URL tidak valid. Mencoba Blind Probing...")
-                possible_dirs = ["/uploads/", "/files/", "/doc/", "/media/", "/images/", "/assets/"]
+                # C-1: Prioritaskan folder action_url
+                from urllib.parse import urlparse
+                parsed_action = urlparse(action_url)
+                action_dir = "/".join(parsed_action.path.split("/")[:-1]) + "/"
+                
+                possible_dirs = [action_dir] + ["/uploads/", "/files/", "/doc/", "/media/", "/images/", "/assets/"]
                 for d in possible_dirs:
                     test_url = str(ctx.target.base_url).rstrip("/") + d + sent_filename
                     verify_res = ctx.client.get(test_url)
@@ -63,6 +68,10 @@ class S6Control(BaseStage):
                 print(f"      [v] File kontrol ditemukan di: {stored_url}")
                 
                 # A-2: Bandingkan nama yang dikirim vs nama yang tersimpan
+                # N-6: Simpan nama tersimpan biar bisa dipakai s7
+                ctx.gates["stored_name"] = stored_filename
+                ctx.gates["stored_url"] = stored_url
+                
                 if stored_filename == sent_filename:
                     ctx.gates["G-A"] = True
                     ctx.gates["G-B"] = False

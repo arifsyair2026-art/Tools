@@ -40,19 +40,19 @@ class S2Auth(BaseStage):
             else:
                 res = ctx.client.post(ctx.target.login_url, data=payload)
             
-            # C-3 & C-7: Heuristik Sukses Login yang Ketat
+            # N-11: Heuristik Super Ketat (Hanya redirect atau logout)
             res_tree = HTMLParser(res.text)
             login_form_gone = len(res_tree.css("input[type='password']")) == 0
             redirect_internal = res.history and len(res.history) > 0 and res.status_code == 200
-            
-            # Cek indikator panel di halaman hasil
             panel_text = res.text.lower()
-            has_panel_indicator = any(w in panel_text for w in ["logout", "keluar", "dashboard", "panel", "menu", "admin"])
+            
+            # Cuma percaya kata "logout", "sign out", atau "keluar"
+            has_logout = any(w in panel_text for w in ["logout", "sign out", "keluar", "log-out"])
             
             is_http_success = False
-            if redirect_internal:
+            if redirect_internal and login_form_gone:
                 is_http_success = True
-            elif login_form_gone and has_panel_indicator:
+            elif login_form_gone and has_logout:
                 is_http_success = True
 
             if is_http_success:
@@ -65,8 +65,9 @@ class S2Auth(BaseStage):
                 from core.browser import solve_js_wall
                 browser_data = solve_js_wall(ctx.target.login_url, ctx.target.username, ctx.target.password)
                 
-                if browser_data.get("status") == "validation-blocked":
-                     print("      [!] Browser terblokir validasi HTML5/JS. Coba periksa manual.")
+                # N-7: Hanya status "ok" yang boleh dianggap sukses
+                if browser_data.get("status") != "ok":
+                     print(f"      [!] Browser gagal login (Status: {browser_data.get('status')}).")
                      ctx.aborted = True
                      return
                 
@@ -79,9 +80,21 @@ class S2Auth(BaseStage):
                     for k, v in browser_data["cookies"].items():
                         ctx.client.cookies.set(k, v)
                         
-                    print("      -> Login BERHASIL! (Bypass Browser - Cookie Didapat)")
-                    ctx.is_authenticated = True
-                    ctx.cookies = browser_data["cookies"]
+                    # C-3: Verifikasi URL Akhir Browser
+                    final_url = browser_data.get("final_url", "")
+                    print(f"      [~] Memverifikasi URL pasca-login: {final_url}")
+                    
+                    verify_res = ctx.client.get(final_url)
+                    verify_tree = HTMLParser(verify_res.text)
+                    still_login = len(verify_tree.css("input[type='password']")) > 0
+                    
+                    if not still_login and verify_res.status_code == 200:
+                        print("      -> Login BERHASIL! (Bypass Browser - Verifikasi Sukses)")
+                        ctx.is_authenticated = True
+                        ctx.cookies = browser_data["cookies"]
+                    else:
+                        print("      [!] Browser mengembalikan form login. Login gagal.")
+                        ctx.aborted = True
                 else:
                     print("      [!] Browser juga gagal mendapatkan cookie.")
                     ctx.aborted = True

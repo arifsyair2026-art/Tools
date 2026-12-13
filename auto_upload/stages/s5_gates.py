@@ -1,6 +1,7 @@
 # stages/s5_gates.py
 from core.stage import BaseStage
 from core.context import ScanContext
+import time
 
 class S5Gates(BaseStage):
     @property
@@ -23,10 +24,20 @@ class S5Gates(BaseStage):
             print(f"      -> Menguji Form #{i+1} ({action_url})...")
             files = {field_name: ("probe.a1b2", b"Probe", "application/octet-stream")}
             
+            from core.http import polite_delay
+            polite_delay() # C-6: Jeda
+            
             try:
                 res = ctx.client.post(action_url, files=files, data=data_fields)
                 
-                if "Permission denied" in res.text or res.status_code in [403, 404]:
+                # C-6: Tangani 429 Retry-After
+                if res.status_code == 429:
+                    retry_after = int(res.headers.get("Retry-After", 5))
+                    print(f"      [!] Terkena Rate Limit (429). Menunggu {retry_after} detik...")
+                    time.sleep(min(retry_after, 60)) # Maksimal 60 detik
+                
+                ctx.http_statuses.append(res.status_code) # Rekam status
+                if "Permission denied" in res.text or res.status_code in [403, 404, 429, 500]:
                     print(f"         [X] G-C GAGAL di form ini (Permission denied / 403). Lanjut form berikutnya...")
                     continue # Coba form berikutnya
                 else:

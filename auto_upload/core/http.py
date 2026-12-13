@@ -1,7 +1,12 @@
 # core/http.py
 import random
 import ssl
+import time
 import httpx
+
+def polite_delay(min_sec=0.3, max_sec=1.5):
+    """Jeda acak antar request biar nggak diblokir WAF."""
+    time.sleep(random.uniform(min_sec, max_sec))
 
 USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
