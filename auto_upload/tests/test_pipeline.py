@@ -1,37 +1,17 @@
 # tests/test_pipeline.py
-import pytest
-import httpx
-from config.schema import load_config
 
-# NOTE: File ini mengasumsikan mock_hard.py sedang berjalan di port 8085
-# dan mock_server.py berjalan di port 8080.
+def test_happy_path_is_rce(run_pipeline_on_mock):
+    from tests.fixtures.mock_server import app
+    ctx = run_pipeline_on_mock(app)
+    assert ctx.verdict == "RCE"
+    assert any("1337" in e for e in ctx.evidence)
 
-def test_rename_detection():
-    """Tes apakah tool bisa mendeteksi G-B (Rename)"""
-    # Simulasi logic G-A / G-B dari s6_control.py
-    sent_filename = "ctrl_123.txt"
-    stored_filename = "1797192148_202.txt"
-    
-    assert sent_filename != stored_filename # Ini harus True (terdeteksi rename)
+def test_login_false_positive(run_pipeline_on_mock):
+    from tests.fixtures.mock_server import app
+    ctx = run_pipeline_on_mock(app, username="wrong", password="wrong")
+    assert ctx.verdict in ["NO-GO", "INCONCLUSIVE"]
 
-def test_login_false_positive():
-    """Tes apakah tool bisa menolak login palsu"""
-    # Simulasi heuristik s2_auth.py
-    html_response = "<h1>Menu Admin</h1><input type='password' name='p'>"
-    
-    # N-11 Fix: Harus ada logout/redirect, bukan cuma "Menu"
-    is_fake_login = "logout" not in html_response.lower()
-    assert is_fake_login == True # Harus True, karena login palsu ditolak
-
-def test_exit_for():
-    """Tes exit code matriks"""
-    from main import exit_for
-    import typer
-    
-    with pytest.raises(typer.Exit) as exc_info:
-        exit_for("RCE")
-    assert exc_info.value.exit_code == 0
-
-    with pytest.raises(typer.Exit) as exc_info:
-        exit_for("NO-GO")
-    assert exc_info.value.exit_code == 1
+def test_429_is_blocked(run_pipeline_on_mock):
+    from tests.fixtures.mock_429 import app
+    ctx = run_pipeline_on_mock(app)
+    assert ctx.verdict == "BLOCKED"

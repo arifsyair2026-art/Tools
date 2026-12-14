@@ -27,6 +27,7 @@ class ScanContext:
     attempts: List[Dict[str, Any]] = field(default_factory=list)
     evidence: List[str] = field(default_factory=list)
     http_statuses: List[int] = field(default_factory=list)
+    blocked_streak: int = 0
     
     # Kesimpulan
     verdict: str = "INCONCLUSIVE"

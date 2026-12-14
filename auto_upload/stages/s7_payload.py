@@ -6,6 +6,7 @@ import random
 import string
 from core.stage import BaseStage
 from core.context import ScanContext
+from core.http import record_status
 
 class S7Payload(BaseStage):
     @property
@@ -38,11 +39,12 @@ class S7Payload(BaseStage):
             files_user = {field_name: (user_filename, user_content, "application/octet-stream")}
             try:
                 res_user = ctx.client.post(action_url, files=files_user, data=data_fields, headers=ajax_headers)
-                ctx.http_statuses.append(res_user.status_code)
+                record_status(ctx, res_user.status_code)
                 print(f"         [v] File kustom terkirim (Status: {res_user.status_code}).")
                 # N-10: Simpan attempt dengan konteks lengkap
                 ctx.attempts.append({
-                    "kind": "user", "filename": user_filename, "url": action_url, 
+                    "kind": "user", "filename": user_filename, "posted_to": action_url, 
+                    "url": "Lokasi file user tidak terverifikasi", 
                     "marker": "NONE", "status": res_user.status_code
                 })
             except Exception as e:
@@ -66,9 +68,15 @@ class S7Payload(BaseStage):
                 extensions = [".php", ".php5", ".phtml"]
                 ctypes = ["application/octet-stream"]
         
+        # C-3: Batasi maksimal 80 request (15 ekstensi x 5 ctype = 75)
+        request_count = 0
         # C-5: Loop bersarang (Ekstensi x Content-Type)
         for ext in extensions:
             for ctype in ctypes:
+                request_count += 1
+                if request_count > 80:
+                    print("      [!] Batas maksimal request tercapai. Berhenti.")
+                    break
                 final_filename = f"{filename}{ext}" if ext else filename
                 
                 # C-6: Jeda antar request
@@ -91,7 +99,7 @@ class S7Payload(BaseStage):
                 
                 try:
                     res = ctx.client.post(action_url, files=files, data=data_fields, headers=ajax_headers)
-                    ctx.http_statuses.append(res.status_code) # N-9: Rekam status
+                    record_status(ctx, res.status_code)
                     
                     file_url = None
                     

@@ -6,6 +6,7 @@ from selectolax.lexbor import LexborHTMLParser as HTMLParser
 from core.stage import BaseStage
 from core.context import ScanContext
 from urllib.parse import urljoin, urlparse
+from core.http import record_status
 
 class S4FormInventory(BaseStage):
     @property
@@ -43,7 +44,7 @@ class S4FormInventory(BaseStage):
             try:
                 res = ctx.client.get(url)
                 if res.status_code != 200: continue
-                ctx.http_statuses.append(res.status_code)
+                record_status(ctx, res.status_code)
                 
                 tree = HTMLParser(res.text)
                 

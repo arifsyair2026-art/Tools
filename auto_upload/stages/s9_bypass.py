@@ -7,7 +7,9 @@ class S9Bypass(BaseStage):
     def name(self) -> str: return "Tahap 9 - Bypass"
 
     def can_run(self, ctx: ScanContext) -> bool:
-        return not ctx.aborted and ctx.verdict in ["UPLOAD_OK_NO_EXEC", "NO-GO", "BLOCKED"]
+        return ctx.verdict == "BLOCKED" or (
+            not ctx.aborted and ctx.verdict in ["UPLOAD_OK_NO_EXEC", "NO-GO"]
+        )
 
     def run(self, ctx: ScanContext) -> None:
         print(f"  [{self.name}] Menganalisis strategi bypass...")

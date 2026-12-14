@@ -4,6 +4,7 @@ import random
 import string
 from core.stage import BaseStage
 from core.context import ScanContext
+from core.http import record_status
 
 class S6Control(BaseStage):
     @property
@@ -30,7 +31,7 @@ class S6Control(BaseStage):
         
         try:
             res = ctx.client.post(action_url, files=files, data=data_fields, headers=ajax_headers)
-            ctx.http_statuses.append(res.status_code)
+            record_status(ctx, res.status_code)
             # Cari semua kandidat URL file berekstensi txt/dll di response
             candidates = re.findall(r"""["']?([\w\-/\.%]+\.(?:txt|php\d?|phtml|jpg|png))["']?""", res.text)
             
@@ -49,19 +50,30 @@ class S6Control(BaseStage):
             # 2. Kalau gagal, coba Blind Probing (karena server suka redirect)
             if not stored_url:
                 print("      [~] Kandidat URL tidak valid. Mencoba Blind Probing...")
-                # C-1: Prioritaskan folder action_url
-                from urllib.parse import urlparse
-                parsed_action = urlparse(action_url)
-                action_dir = "/".join(parsed_action.path.split("/")[:-1]) + "/"
                 
-                possible_dirs = [action_dir] + ["/uploads/", "/files/", "/doc/", "/media/", "/images/", "/assets/"]
-                for d in possible_dirs:
-                    test_url = str(ctx.target.base_url).rstrip("/") + d + sent_filename
-                    verify_res = ctx.client.get(test_url)
-                    if verify_res.status_code == 200 and verify_res.content == control_content:
-                        stored_url = test_url
+                # C-1: Cek Autoindex dulu sebelum nebak folder
+                autoindex_files = ctx.phpinfo.get("autoindex_files", {})
+                for d, files in autoindex_files.items():
+                    if sent_filename in files:
+                        stored_url = str(ctx.target.base_url).rstrip("/") + d + sent_filename
                         stored_filename = sent_filename
+                        print(f"      [v] Ditemukan via Autoindex: {stored_url}")
                         break
+                
+                # Kalau Autoindex tidak nemu, baru Prioritaskan folder action_url
+                if not stored_url:
+                    from urllib.parse import urlparse
+                    parsed_action = urlparse(action_url)
+                    action_dir = "/".join(parsed_action.path.split("/")[:-1]) + "/"
+                    
+                    possible_dirs = [action_dir] + ["/uploads/", "/files/", "/doc/", "/media/", "/images/", "/assets/"]
+                    for d in possible_dirs:
+                        test_url = str(ctx.target.base_url).rstrip("/") + d + sent_filename
+                        verify_res = ctx.client.get(test_url)
+                        if verify_res.status_code == 200 and verify_res.content == control_content:
+                            stored_url = test_url
+                            stored_filename = sent_filename
+                            break
             
             # Evaluasi Hasil
             if stored_url:

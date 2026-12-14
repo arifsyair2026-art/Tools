@@ -2,7 +2,7 @@
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
 from core.stage import BaseStage
 from core.context import ScanContext
-from core.http import get_advanced_client
+from core.http import get_advanced_client, record_status
 
 class S2Auth(BaseStage):
     @property
@@ -13,6 +13,7 @@ class S2Auth(BaseStage):
         
         pre_login_cookies = dict(ctx.client.cookies)
         res = ctx.client.get(ctx.target.login_url)
+        record_status(ctx, res.status_code)
         tree = HTMLParser(res.text)
         payload = {}
         
@@ -38,6 +39,8 @@ class S2Auth(BaseStage):
                 res = ctx.client.post(ctx.target.login_url, json=payload)
             else:
                 res = ctx.client.post(ctx.target.login_url, data=payload)
+            
+            record_status(ctx, res.status_code)
             
             # Heuristik Ketat
             res_tree = HTMLParser(res.text)

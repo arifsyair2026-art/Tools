@@ -47,3 +47,15 @@ def get_advanced_client(base_url: str, proxy: str = None, custom_headers: dict =
         follow_redirects=True
     )
     return client
+
+def record_status(ctx, status_code):
+    ctx.http_statuses.append(status_code)
+    if status_code in (403, 429, 500):
+        ctx.blocked_streak += 1
+    else:
+        ctx.blocked_streak = 0
+    
+    # Kalau kena blokir 2x berturut-turut, STOP!
+    if ctx.blocked_streak >= 2:
+        ctx.verdict = "BLOCKED"
+        ctx.aborted = True
