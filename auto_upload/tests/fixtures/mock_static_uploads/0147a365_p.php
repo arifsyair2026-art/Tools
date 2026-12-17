@@ -1,0 +1,1 @@
+<?php echo "P-rn3y1w-".(7*191)."-".php_uname("s")."-".get_current_user(); ?>
