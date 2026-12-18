@@ -23,7 +23,9 @@ def exit_for(verdict: str):
 @app.command()
 def start(
     target_name: str = typer.Argument(None, help="Nama target di sites.yaml (opsional)"),
-    persist: bool = typer.Option(False, "--persist", help="Upload loader + engine (.hex) setelah RCE"),
+    persist: bool = typer.Option(False, "--persist", help="Tulis loader + engine (engine = payload user kalau ada) setelah RCE"),
+    via_shell: bool = typer.Option(False, "--via-shell", help="Tulis loader/engine lewat channel perintah, bukan lewat form"),
+    htaccess: bool = typer.Option(False, "--htaccess", help="Izinkan Tahap 9 mencoba .htaccess AddType (berisiko, default mati)"),
 ):
     
     # ─── MODE 1: PAKAI YAML (Kalau lo ketik: py main.py dvwa_local) ───
@@ -41,6 +43,8 @@ def start(
             )
             ctx = ScanContext(target=target, client=client)
             ctx.persist_mode = persist
+            ctx.via_shell = via_shell
+            ctx.htaccess_mode = htaccess
             run_scan(ctx)
             exit_for(ctx.verdict) # <-- Pakai helper
         except typer.Exit:
@@ -103,6 +107,8 @@ def start(
     ctx = ScanContext(target=target, client=client)
     ctx.local_file_path = local_file_path
     ctx.persist_mode = persist
+    ctx.via_shell = via_shell
+    ctx.htaccess_mode = htaccess
 
     typer.secho(f"\n[*] Memulai scan ke {base_url}...\n", fg=typer.colors.GREEN)
     run_scan(ctx)

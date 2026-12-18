@@ -63,7 +63,7 @@ def record_status(ctx, status_code):
         ctx.aborted = True
 
 
-MAX_REQUESTS_PER_STAGE = {3: 40, 4: 120, 5: 30, 7: 80}
+MAX_REQUESTS_PER_STAGE = {3: 40, 4: 120, 5: 30, 7: 80, 9: 70}
 
 def stage_budget_ok(ctx, stage_no, used):
     cap = MAX_REQUESTS_PER_STAGE.get(stage_no, 50)

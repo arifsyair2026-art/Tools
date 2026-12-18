@@ -103,9 +103,13 @@ class S5Gates(BaseStage):
                 ctx.gates["G-MIME"] = False
 
             ctx.gates["G-C"] = True
-            ctx.active_form = form
-            print("         [v] G-C LOLOS: file probe benar-benar tersimpan.")
-            break
+            # P8-4: SEMUA form yang bisa menulis dikumpulkan, bukan berhenti di
+            # form pertama. Kalau form pertama nanti gagal di kontrol/payload,
+            # tahap berikutnya masih punya kandidat lain.
+            ctx.usable_forms.append(form)
+            if ctx.active_form is None:
+                ctx.active_form = form
+            print(f"         [v] G-C LOLOS: file probe tersimpan ({len(ctx.usable_forms)} form layak).")
 
         if not ctx.active_form:
             print("      [X] Semua form ditolak atau tidak writable.")

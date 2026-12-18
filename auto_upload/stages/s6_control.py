@@ -70,7 +70,7 @@ def locate_stored_file(ctx, res, sent_filename, expected_content,
     """
     # P7-1/2/3: satu daftar kandidat, satu loop penilai
     base = str(ctx.target.base_url).rstrip("/")
-    cap = 30
+    cap = 60
     used = 0
 
     candidates = []
@@ -107,7 +107,12 @@ def locate_stored_file(ctx, res, sent_filename, expected_content,
                    + [n for n in new_files
                       if not (sent_ext and n.lower().endswith(sent_ext))])
         for name in ordered:
-            for d in dirs:
+            # P8-5: batasi 5 direktori teratas per nama. Tanpa batas ini, daftar
+            # kandidat dipenuhi (nama x 9 dir) dan cap habis sebelum nama yang
+            # benar sempat diuji -> file yang SUDAH tertulis dilaporkan hilang.
+            for i, d in enumerate(dirs):
+                if i >= 5:
+                    break
                 _push(base + d + name)
 
     # 3. Autoindex
@@ -144,25 +149,91 @@ def locate_stored_file(ctx, res, sent_filename, expected_content,
         other = [c for c in candidates if c not in same]
         candidates = same + other
 
-    fallback = None
-    for cand in candidates:
-        if used >= cap:
-            break
-        used += 1
-        url = cand if cand.startswith("http") else base + "/" + cand.lstrip("/")
-        try:
-            vr = ctx.client.get(url)
-        except Exception:
-            continue
-        if vr.status_code != 200:
-            continue
-        if expected_content is not None and vr.content == expected_content:
-            return url, cand.rsplit("/", 1)[-1]
-        if not strict and fallback is None:
-            fallback = (url, cand.rsplit("/", 1)[-1])
+    # P8-5: isi identik SAJA tidak cukup. Banyak file kita sendiri berisi byte
+    # yang sama (probe 7*191), jadi pencocokan isi bisa mengembalikan file LAIN
+    # dari scan yang sama. Urutan penilaian:
+    #   1) nama persis sama dengan yang dikirim
+    #   2) isi identik
+    #   3) (strict=False) nama berawalan stem yang dikirim, lalu apa pun yang 200
+    def _norm(c):
+        return c if c.startswith("http") else base + "/" + c.lstrip("/")
 
-    if fallback:
-        return fallback
+    def _get(u):
+        nonlocal used
+        if used >= cap:
+            return None
+        used += 1
+        try:
+            return ctx.client.get(u)
+        except Exception:
+            return None
+
+    exact = [c for c in candidates if c.rsplit("/", 1)[-1] == sent_filename]
+    mismatch = None
+
+    # Pass 1: nama PERSIS seperti yang dikirim. Kalau kandidat ini ada, dialah
+    # jawabannya; pencocokan isi tidak dipakai karena banyak file kita sendiri
+    # berisi byte yang sama (probe 7*191) -> file lain bisa terpilih.
+    for cand in exact:
+        res1 = _get(_norm(cand))
+        if res1 is None or res1.status_code != 200:
+            continue
+        if expected_content is None or res1.content == expected_content:
+            return _norm(cand), sent_filename
+        if mismatch is None:
+            mismatch = _norm(cand)          # nama benar, byte beda = re-encode
+
+    if exact and mismatch:
+        if strict:
+            # nama benar, byte beda -> kandidat re-encode; pemanggil memutuskan
+            ctx.phpinfo["reencode_url"] = mismatch
+            return None, None
+        # strict=False: nama persis MENANG atas file lain yang isinya kebetulan
+        # sama (probe 7*191 milik tahap sebelumnya)
+        return mismatch, mismatch.rsplit("/", 1)[-1]
+
+    # Pass 2: isi identik (dipakai untuk server yang me-rename, mis. uniqid)
+    if expected_content is not None:
+        for cand in candidates:
+            if cand in exact:
+                continue
+            res2 = _get(_norm(cand))
+            if res2 is not None and res2.status_code == 200 and res2.content == expected_content:
+                return _norm(cand), cand.rsplit("/", 1)[-1]
+
+    # Pass 3 (strict=False): nama berawalan stem, lalu apa pun yang 200
+    if not strict:
+        if mismatch:
+            return mismatch, mismatch.rsplit("/", 1)[-1]
+        stem = os.path.splitext(sent_filename)[0]
+        for cand in candidates:
+            name = cand.rsplit("/", 1)[-1]
+            if not name.startswith(stem):
+                continue
+            res3 = _get(_norm(cand))
+            if res3 is not None and res3.status_code == 200:
+                return _norm(cand), name
+        for cand in candidates:
+            res4 = _get(_norm(cand))
+            if res4 is not None and res4.status_code == 200:
+                return _norm(cand), cand.rsplit("/", 1)[-1]
+
+    return None, None
+
+    if not strict:
+        stem = os.path.splitext(sent_filename)[0]
+        for cand in candidates:
+            name = cand.rsplit("/", 1)[-1]
+            if not name.startswith(stem):
+                continue
+            res3 = _get(_norm(cand))
+            if res3 is not None and res3.status_code == 200:
+                return _norm(cand), name
+        for cand in candidates:
+            res4 = _get(_norm(cand))
+            if res4 is not None and res4.status_code == 200:
+                return _norm(cand), cand.rsplit("/", 1)[-1]
+
     return None, None
 
 class S6Control(BaseStage):
@@ -174,9 +245,42 @@ class S6Control(BaseStage):
         return not ctx.aborted and ctx.gates.get("G-C") == True
 
     def run(self, ctx: ScanContext) -> None:
+        """P8-4: coba SEMUA form yang lolos G-C, bukan hanya form pertama."""
         print(f"  [{self.name}] Mencoba upload kontrol...")
 
-        form = ctx.active_form
+        forms = list(ctx.usable_forms) or ([ctx.active_form] if ctx.active_form else [])
+        if not forms:
+            print("      [!] Tidak ada form layak dari Tahap 5.")
+            ctx.verdict = "NO-GO"
+            ctx.aborted = True
+            return
+
+        for i, form in enumerate(forms[:5]):
+            if ctx.aborted:
+                return
+            print(f"      -> Kontrol pada form #{i + 1} ({form['action_url']})")
+            status = self._try_form(ctx, form)
+            if status == "raw":
+                ctx.active_form = form
+                ctx.verdict = "GO"
+                print("      [v] Kontrol berhasil pada form ini.")
+                return
+            if status == "reencode":
+                # P8-4: re-encode = bukti kuat, jangan ditimpa jadi GO
+                ctx.active_form = form
+                ctx.verdict = "UPLOAD_OK_NO_EXEC"
+                ctx.aborted = True
+                print("      [!] Kontrol tersimpan tapi di-re-encode. Berhenti di sini.")
+                return
+            print("      [!] Form ini tidak bisa dipakai. Coba form berikutnya...")
+
+        print("      [X] Semua form gagal pada uji kontrol.")
+        ctx.verdict = "NO-GO"
+        ctx.evidence.append("Kontrol upload tidak ditemukan di server (semua form)")
+        ctx.aborted = True
+
+    def _try_form(self, ctx: ScanContext, form):
+        """Kembalikan "raw" | "reencode" | None."""
         action_url = form["action_url"]
         field_name = form["file_fields"][0]
         data_fields = form.get("data_fields", {})
@@ -212,8 +316,6 @@ class S6Control(BaseStage):
             if stored_url:
                 print(f"      [v] File kontrol ditemukan di: {stored_url}")
                 ctx.gates["raw_store"] = True
-                print("      [v] RAW STORE: md5 cocok (disimpan apa adanya)")
-
                 ctx.gates["stored_name"] = stored_filename
                 ctx.gates["stored_url"] = stored_url
                 ctx.attempts.append({                       # P7-4: artefak kontrol
@@ -233,34 +335,49 @@ class S6Control(BaseStage):
                     ctx.gates["G-A"] = False
                     ctx.gates["G-B"] = True
                     print(f"      [!] G-B TERDETEKSI: Server me-rename file menjadi '{stored_filename}'")
+                return "raw" 
 
-                ctx.verdict = "GO"
-            else:
-                # P5-15: deteksi re-encode
-                reencode_url = None
-                for c in re.findall(r"""["']?([\w\-/\.%]*""" + re.escape(sent_filename) + r""")["']?""", res.text):
-                    cand = c if c.startswith("http") else str(ctx.target.base_url).rstrip("/") + "/" + c.lstrip("/")
-                    try:
-                        vr = ctx.client.get(cand)
-                        if vr.status_code == 200 and len(vr.content) > 0 and vr.content != control_content:
-                            reencode_url = cand
-                            break
-                    except Exception:
-                        pass
+            # P5-15: deteksi re-encode (helper sudah menandai kandidatnya)
+            flagged = ctx.phpinfo.pop("reencode_url", None)
+            if flagged:
+                ctx.gates["raw_store"] = False
+                print(f"      [!] RE-ENCODE: {flagged} (byte beda dari yang dikirim)")
+                ctx.gates["stored_url"] = flagged
+                ctx.attempts.append({
+                    "kind": "control",
+                    "filename": flagged.rsplit("/", 1)[-1],
+                    "posted_to": action_url,
+                    "url": flagged,
+                    "marker": "control-reencoded",
+                    "status": 200,
+                })
+                ctx.evidence.append(f"Re-encode: {flagged} (md5 mismatch)")
+                return "reencode"
 
-                if reencode_url:
-                    ctx.gates["raw_store"] = False
-                    print(f"      [!] RE-ENCODE: {reencode_url} (md5 beda)")
-                    ctx.verdict = "UPLOAD_OK_NO_EXEC"
-                    ctx.evidence.append(f"Re-encode: {reencode_url} (md5 mismatch)")
-                    ctx.aborted = True
-                    return
+            for c in re.findall(r"""["']?([\w\-/\.%]*""" + re.escape(sent_filename) + r""")["']?""", res.text):
+                cand = c if c.startswith("http") else str(ctx.target.base_url).rstrip("/") + "/" + c.lstrip("/")
+                try:
+                    vr = ctx.client.get(cand)
+                    if vr.status_code == 200 and len(vr.content) > 0 and vr.content != control_content:
+                        ctx.gates["raw_store"] = False
+                        print(f"      [!] RE-ENCODE: {cand} (md5 beda)")
+                        ctx.gates["stored_url"] = cand
+                        ctx.attempts.append({
+                            "kind": "control",
+                            "filename": cand.rsplit("/", 1)[-1],
+                            "posted_to": action_url,
+                            "url": cand,
+                            "marker": "control-reencoded",
+                            "status": vr.status_code,
+                        })
+                        ctx.evidence.append(f"Re-encode: {cand} (md5 mismatch)")
+                        return "reencode" 
+                except Exception:
+                    pass
 
-                print("      [X] Gagal menemukan file kontrol. Kemungkinan ditolak server.")
-                ctx.verdict = "NO-GO"
-                ctx.evidence.append("Kontrol upload tidak ditemukan di server")
-                ctx.aborted = True
+            print("      [X] File kontrol tidak ditemukan pada form ini.")
+            return None
 
         except Exception as e:
             print(f"      [!] Error saat kontrol upload: {e}")
-            ctx.aborted = True
+            return None

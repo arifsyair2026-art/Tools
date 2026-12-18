@@ -28,14 +28,16 @@ def run_pipeline_on_mock(monkeypatch):
     )
 
     def _run(flask_app, username="admin", password="password", persist=False,
-             rce_recheck_wait=None, bisect_wait=None, local_file_path=None):
+             rce_recheck_wait=None, bisect_wait=None, local_file_path=None,
+             via_shell=False, htaccess=False):
         os.environ["RCE_RECHECK_WAIT"] = str(0 if rce_recheck_wait is None else rce_recheck_wait)
         os.environ["BISECT_WAIT"] = str(0 if bisect_wait is None else bisect_wait)
         os.environ["POLITE_DELAY"] = "0"
 
         removed_dirs = []
         for d in os.listdir("."):
-            if d.startswith("mock_") and d.endswith("_uploads") and os.path.isdir(d):
+            if d.startswith("mock_") and (d.endswith("_uploads") or d.endswith("_gallery")
+                                          or d.endswith("_team")) and os.path.isdir(d):
                 removed_dirs.append(d)
                 shutil.rmtree(d, ignore_errors=True)
         for d in removed_dirs:
@@ -63,6 +65,8 @@ def run_pipeline_on_mock(monkeypatch):
         ctx = ScanContext(target=t, client=get_advanced_client(base_url=base))
         ctx.persist_mode = persist
         ctx.local_file_path = local_file_path
+        ctx.via_shell = via_shell
+        ctx.htaccess_mode = htaccess
 
         run_scan(ctx)
         srv.shutdown()
