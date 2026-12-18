@@ -12,11 +12,14 @@ from stages.s6_control import S6Control
 from stages.s7_payload import S7Payload
 from stages.s8_verify import S8Verify
 from stages.s9_bypass import S9Bypass
+from stages.s10_persist import S10Persist
+from stages.s11_bisect import S11Bisect
 
 # Urutan pipeline
 PIPELINE = [
     S1Recon(), S2Auth(), S3Permission(), S4FormInventory(),
-    S5Gates(), S6Control(), S7Payload(), S8Verify(), S9Bypass()
+    S5Gates(), S6Control(), S7Payload(), S8Verify(), S9Bypass(),
+    S10Persist(), S11Bisect(),
 ]
 
 def run_scan(ctx: ScanContext) -> None:

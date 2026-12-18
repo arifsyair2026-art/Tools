@@ -55,7 +55,13 @@ def record_status(ctx, status_code):
     else:
         ctx.blocked_streak = 0
     
-    # Kalau kena blokir 2x berturut-turut, STOP!
     if ctx.blocked_streak >= 2:
         ctx.verdict = "BLOCKED"
         ctx.aborted = True
+
+
+MAX_REQUESTS_PER_STAGE = {3: 40, 4: 120, 5: 30, 7: 80}
+
+def stage_budget_ok(ctx, stage_no, used):
+    cap = MAX_REQUESTS_PER_STAGE.get(stage_no, 50)
+    return used < cap and not ctx.aborted and ctx.blocked_streak < 2

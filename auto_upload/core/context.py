@@ -28,6 +28,7 @@ class ScanContext:
     evidence: List[str] = field(default_factory=list)
     http_statuses: List[int] = field(default_factory=list)
     blocked_streak: int = 0
+    persist_mode: bool = False
     
     # Kesimpulan
     verdict: str = "INCONCLUSIVE"

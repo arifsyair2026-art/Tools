@@ -15,3 +15,62 @@ def test_429_is_blocked(run_pipeline_on_mock):
     from tests.fixtures.mock_429 import app
     ctx = run_pipeline_on_mock(app)
     assert ctx.verdict == "BLOCKED"
+
+def test_403_brute_is_blocked(run_pipeline_on_mock):
+    from tests.fixtures.mock_403_brute import app
+    ctx = run_pipeline_on_mock(app)
+    assert ctx.verdict == "BLOCKED"
+
+def test_reencode_detected(run_pipeline_on_mock):
+    from tests.fixtures.mock_reencode import app
+    ctx = run_pipeline_on_mock(app)
+    assert ctx.gates.get("raw_store") is False
+    assert ctx.verdict == "UPLOAD_OK_NO_EXEC"
+
+
+def test_delete_after_is_rce_then_deleted(run_pipeline_on_mock):
+    from tests.fixtures.mock_delete_after import app
+    ctx = run_pipeline_on_mock(app, rce_recheck_wait=5)
+    assert ctx.verdict == "RCE_THEN_DELETED"
+
+def test_persist_loader_and_engine(run_pipeline_on_mock):
+    from tests.fixtures.mock_persist import app
+    ctx = run_pipeline_on_mock(app, persist=True, rce_recheck_wait=0)
+    assert ctx.verdict in ("RCE", "RCE_THEN_DELETED"), f"verdict={ctx.verdict}"
+    assert "persist" in ctx.phpinfo, f"phpinfo keys={list(ctx.phpinfo.keys())}"
+    p = ctx.phpinfo["persist"]
+    assert p["loader_url"]
+    assert p["engine_url"]
+    assert p["loader_key"]
+
+def test_exec_map_php_vs_phtml(run_pipeline_on_mock):
+    from tests.fixtures.mock_exec_map import app
+    ctx = run_pipeline_on_mock(app)
+    em = ctx.phpinfo.get("exec_map", {})
+    assert em.get(".php") == "EXEC"
+    assert em.get(".phtml") == "SOURCE"
+    assert ctx.verdict == "RCE"
+
+def test_drill_link_up_php(run_pipeline_on_mock):
+    from tests.fixtures.mock_drill_up import app
+    ctx = run_pipeline_on_mock(app)
+    assert any("up.php" in f["action_url"] for f in ctx.upload_forms)
+
+def test_out_of_form_file_input(run_pipeline_on_mock):
+    from tests.fixtures.mock_out_of_form import app
+    ctx = run_pipeline_on_mock(app)
+    assert any(f["file_fields"][0] == "file" for f in ctx.upload_forms)
+
+def test_array_field_upload(run_pipeline_on_mock):
+    from tests.fixtures.mock_array_field import app
+    ctx = run_pipeline_on_mock(app)
+    assert any(f.get("array_field") for f in ctx.upload_forms)
+    assert ctx.verdict == "RCE"
+
+def test_bisect_delete_pattern(run_pipeline_on_mock):
+    from tests.fixtures.mock_delete_pattern import app
+    ctx = run_pipeline_on_mock(app, rce_recheck_wait=2, bisect_wait=2)
+    assert ctx.verdict == "RCE_THEN_DELETED"
+    b = ctx.phpinfo.get("bisect", {})
+    assert 6 in b.get("missing_indices", [])
+    assert b.get("trigger") == "scandir"

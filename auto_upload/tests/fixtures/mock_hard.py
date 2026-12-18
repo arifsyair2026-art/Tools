@@ -57,6 +57,8 @@ def serve(filename):
         m = re.search(r"P-[a-z0-9]{6}-", content_str)
         if m:
             return f"{m.group(0)}1337-Linux-www-data", 200, {"Content-Type": "text/html"}
+        if "7*191" in content_str:
+            return "1337", 200, {"Content-Type": "text/html"}
         if "echo" in content_str:
             return "FILE-KUSTOM-DIEKSEKUSI", 200, {"Content-Type": "text/html"}
             

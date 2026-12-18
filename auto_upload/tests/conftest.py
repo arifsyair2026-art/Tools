@@ -2,12 +2,14 @@
 import socket
 import threading
 import os
+import shutil
 import pytest
 from werkzeug.serving import make_server
 from core.http import get_advanced_client
 from core.context import ScanContext
 from config.schema import TargetConfig
 from modes.scan import run_scan
+import core.browser
 
 def _free_port():
     s = socket.socket()
@@ -16,14 +18,23 @@ def _free_port():
     s.close()
     return p
 
-# Gunakan decorator @pytest.fixture
 @pytest.fixture
-def run_pipeline_on_mock():
-    def _run(flask_app, username="admin", password="password"):
+def run_pipeline_on_mock(monkeypatch):
+    monkeypatch.setattr(
+        core.browser, "solve_js_wall",
+        lambda *a, **k: {
+            "cookies": {}, "user_agent": "", "status": "no-form", "final_url": ""
+        }
+    )
+
+    def _run(flask_app, username="admin", password="password", persist=False, rce_recheck_wait=None, bisect_wait=None):
+        os.environ["RCE_RECHECK_WAIT"] = str(0 if rce_recheck_wait is None else rce_recheck_wait)
+        os.environ["BISECT_WAIT"] = str(0 if bisect_wait is None else bisect_wait)
+
         port = _free_port()
         srv = make_server("127.0.0.1", port, flask_app)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
-        
+
         base = f"http://127.0.0.1:{port}"
         t = TargetConfig(
             name="case", base_url=base, login_url=base + "/login",
@@ -31,8 +42,14 @@ def run_pipeline_on_mock():
         )
         os.environ["DYNAMIC_PWD"] = password
         ctx = ScanContext(target=t, client=get_advanced_client(base_url=base))
-        
+        ctx.persist_mode = persist
+
         run_scan(ctx)
         srv.shutdown()
         return ctx
-    return _run
+
+    yield _run
+
+    for d in os.listdir("."):
+        if d.startswith("mock_") and d.endswith("_uploads"):
+            shutil.rmtree(d, ignore_errors=True)

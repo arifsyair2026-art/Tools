@@ -107,6 +107,10 @@ def serve_upload(filename):
         if m:
             return f"{m.group(0)}1337-Linux-www-data", 200, {"Content-Type": "text/html"}
             
+        # Probe baru: <?php echo 7*191; ?>
+        if "7*191" in content:
+            return "1337", 200, {"Content-Type": "text/html"}
+
         # Kalau isinya file kustom user yang di-echo
         if "echo" in content:
             return "FILE-KUSTOM-DIEKSEKUSI", 200, {"Content-Type": "text/html"}

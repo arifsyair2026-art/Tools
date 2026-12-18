@@ -21,7 +21,10 @@ def exit_for(verdict: str):
         raise typer.Exit(2)
     
 @app.command()
-def start(target_name: str = typer.Argument(None, help="Nama target di sites.yaml (opsional)")):
+def start(
+    target_name: str = typer.Argument(None, help="Nama target di sites.yaml (opsional)"),
+    persist: bool = typer.Option(False, "--persist", help="Upload loader + engine (.hex) setelah RCE"),
+):
     
     # ─── MODE 1: PAKAI YAML (Kalau lo ketik: py main.py dvwa_local) ───
     if target_name:
@@ -37,6 +40,7 @@ def start(target_name: str = typer.Argument(None, help="Nama target di sites.yam
                 custom_headers=target.headers
             )
             ctx = ScanContext(target=target, client=client)
+            ctx.persist_mode = persist
             run_scan(ctx)
             exit_for(ctx.verdict) # <-- Pakai helper
         except typer.Exit:
@@ -97,7 +101,8 @@ def start(target_name: str = typer.Argument(None, help="Nama target di sites.yam
     )
     
     ctx = ScanContext(target=target, client=client)
-    ctx.local_file_path = local_file_path # Simpan lokasi file (bisa None kalau kosong)
+    ctx.local_file_path = local_file_path
+    ctx.persist_mode = persist
 
     typer.secho(f"\n[*] Memulai scan ke {base_url}...\n", fg=typer.colors.GREEN)
     run_scan(ctx)
