@@ -5,7 +5,9 @@ import string
 from urllib.parse import urlparse
 from core.stage import BaseStage
 from core.context import ScanContext
-from core.http import record_status
+from core.http import record_status, polite_delay
+
+FILE_TOK = r"[\w\-/\.%]+\.(?:jpe?g|png|gif|webp|php\d?|phtml|phar|inc|txt|pdf)"
 
 def jpeg_bytes():
     """1x1 JPEG minimum yang valid untuk getimagesize."""
@@ -26,11 +28,40 @@ def jpeg_bytes():
         "80ffd9"
     )
 
-def locate_stored_file(ctx: ScanContext, res, sent_filename: str, expected_content: bytes, action_url: str = None, strict: bool = True):
-    """Cari URL file yang tersimpan. strict=True -> byte harus sama persis."""
+
+def snapshot_files(ctx, pages):
+    """Kumpulan nama file yang terlihat di halaman panel (img/link)."""
+    seen = set()
+    for page in pages:
+        if not page:
+            continue
+        try:
+            r = ctx.client.get(page)
+            if r.status_code != 200:
+                continue
+            for m in re.findall(FILE_TOK, r.text, re.I):
+                seen.add(m.rsplit("/", 1)[-1])
+        except Exception:
+            pass
+    return seen
+
+
+def listing_pages(ctx, form):
+    pages = [form.get("page_url"), ctx.panel_url, str(ctx.target.base_url).rstrip("/") + "/"]
+    out = []
+    for p in pages:
+        if p and p not in out:
+            out.append(p)
+    return out
+
+
+def locate_stored_file(ctx, res, sent_filename, expected_content,
+                       action_url=None, strict=True,
+                       before_snapshot=None, pages=None):
+    """Cari URL file tersimpan: response, listing diff, autoindex, blind probing."""
     base = str(ctx.target.base_url).rstrip("/")
 
-    # 1. Kandidat dari response: nama persis dulu, lalu kandidat umum (untuk rename)
+    # 1. Nama persis di response, lalu kandidat umum
     candidates = []
     for c in re.findall(r"""["']?([\w\-/\.%]*""" + re.escape(sent_filename) + r""")["']?""", res.text):
         if c not in candidates:
@@ -39,6 +70,12 @@ def locate_stored_file(ctx: ScanContext, res, sent_filename: str, expected_conte
         if c not in candidates:
             candidates.append(c)
 
+    if before_snapshot is not None:
+        candidates = [
+            c for c in candidates
+            if c.rsplit("/", 1)[-1] not in before_snapshot
+        ]
+
     for cand in candidates:
         test_url = cand if cand.startswith("http") else base + "/" + cand.lstrip("/")
         try:
@@ -46,9 +83,35 @@ def locate_stored_file(ctx: ScanContext, res, sent_filename: str, expected_conte
             if vr.status_code == 200 and (vr.content == expected_content if strict else len(vr.content) > 0):
                 return test_url, cand.split("/")[-1]
         except Exception:
-            continue
+            pass
 
-    # 2. Autoindex (kalau ada)
+    # 2. P6-1: Listing diff (kalau response 302 tanpa URL / rename uniqid)
+    if before_snapshot is not None and pages:
+        after = snapshot_files(ctx, pages)
+        new_files = after - before_snapshot
+        if action_url:
+            parsed_action = urlparse(action_url)
+            action_dir = "/".join(parsed_action.path.split("/")[:-1]) + "/"
+        else:
+            action_dir = "/"
+        dirs = [action_dir, "/uploads/gallery/", "/uploads/", "/gallery/",
+                "/files/", "/images/", "/media/", "/assets/", "/"]
+        seen_dir = set()
+        for name in new_files:
+            for d in dirs:
+                if d in seen_dir:
+                    continue
+                seen_dir.add(d)
+                cand = base + d + name
+                try:
+                    vr = ctx.client.get(cand)
+                    if vr.status_code == 200 and (vr.content == expected_content if strict else len(vr.content) > 0):
+                        print(f"      [v] Ditemukan lewat listing diff: {cand}")
+                        return cand, name
+                except Exception:
+                    pass
+
+    # 3. Autoindex
     autoindex_files = ctx.phpinfo.get("autoindex_files", {})
     for d, files in autoindex_files.items():
         if sent_filename in files:
@@ -60,17 +123,14 @@ def locate_stored_file(ctx: ScanContext, res, sent_filename: str, expected_conte
             except Exception:
                 pass
 
-    # 3. Blind probing
+    # 4. Blind probing dengan nama yang dikirim
     if action_url:
         parsed_action = urlparse(action_url)
         action_dir = "/".join(parsed_action.path.split("/")[:-1]) + "/"
     else:
         action_dir = "/"
-
-    possible_dirs = [
-        action_dir, "/uploads/", "/files/", "/doc/",
-        "/media/", "/images/", "/assets/", "/gallery/", "/uploads/gallery/"
-    ]
+    possible_dirs = [action_dir, "/uploads/", "/files/", "/doc/",
+                     "/media/", "/images/", "/assets/", "/gallery/", "/uploads/gallery/"]
     seen = set()
     for d in possible_dirs:
         if d in seen:
@@ -82,7 +142,7 @@ def locate_stored_file(ctx: ScanContext, res, sent_filename: str, expected_conte
             if vr.status_code == 200 and (vr.content == expected_content if strict else len(vr.content) > 0):
                 return test_url, sent_filename
         except Exception:
-            continue
+            pass
 
     return None, None
 
@@ -117,18 +177,22 @@ class S6Control(BaseStage):
             files = {field_name: (sent_filename, control_content, "image/jpeg")}
         ajax_headers = {"X-Requested-With": "XMLHttpRequest"}
 
+        pages = listing_pages(ctx, form)
+        before = snapshot_files(ctx, pages)
+
         try:
+            polite_delay(0.3, 1.0)
             res = ctx.client.post(action_url, files=files, data=data_fields, headers=ajax_headers)
             record_status(ctx, res.status_code)
 
             stored_url, stored_filename = locate_stored_file(
-                ctx, res, sent_filename, control_content, action_url=action_url
+                ctx, res, sent_filename, control_content,
+                action_url=action_url, strict=True,
+                before_snapshot=before, pages=pages
             )
 
             if stored_url:
                 print(f"      [v] File kontrol ditemukan di: {stored_url}")
-
-                # P5-15: locate_stored_file sudah byte-compare -> raw_store True
                 ctx.gates["raw_store"] = True
                 print("      [v] RAW STORE: md5 cocok (disimpan apa adanya)")
 
@@ -146,7 +210,7 @@ class S6Control(BaseStage):
 
                 ctx.verdict = "GO"
             else:
-                # P5-15: deteksi re-encode (file ada tapi md5 beda)
+                # P5-15: deteksi re-encode
                 reencode_url = None
                 for c in re.findall(r"""["']?([\w\-/\.%]*""" + re.escape(sent_filename) + r""")["']?""", res.text):
                     cand = c if c.startswith("http") else str(ctx.target.base_url).rstrip("/") + "/" + c.lstrip("/")
@@ -161,10 +225,8 @@ class S6Control(BaseStage):
                 if reencode_url:
                     ctx.gates["raw_store"] = False
                     print(f"      [!] RE-ENCODE: {reencode_url} (md5 beda)")
-                    print("         -> Server mengubah isi file (GD re-encode?)")
                     ctx.verdict = "UPLOAD_OK_NO_EXEC"
                     ctx.evidence.append(f"Re-encode: {reencode_url} (md5 mismatch)")
-                    ctx.evidence.append("Saran: cari sink lain selain upload langsung")
                     ctx.aborted = True
                     return
 

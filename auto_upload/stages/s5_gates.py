@@ -2,13 +2,15 @@
 from core.stage import BaseStage
 from core.context import ScanContext
 from core.http import record_status, polite_delay, stage_budget_ok
-from stages.s6_control import jpeg_bytes, locate_stored_file
+from stages.s6_control import jpeg_bytes, locate_stored_file, snapshot_files, listing_pages
 
+# P6-2: nama BERBEDA per varian supaya httpx tidak otomatis set image/jpeg dari ekstensi
 MIME_MATRIX = [
-    ("no-type", jpeg_bytes(), None),
-    ("octet", jpeg_bytes(), "application/octet-stream"),
-    ("image", jpeg_bytes(), "image/jpeg"),
+    ("no-type", "mprobe.a1b2", None),                      # ext tak dikenal -> tanpa type
+    ("octet",   "mprobe.a1b2", "application/octet-stream"),
+    ("image",   "mprobe.php",  "image/jpeg"),              # nama .php, MIME palsu
 ]
+
 
 class S5Gates(BaseStage):
     @property
@@ -36,16 +38,18 @@ class S5Gates(BaseStage):
 
             print(f"      -> Menguji Form #{i+1} ({action_url})...")
 
-            written = {}
-            probe_name = "probe.a1b2"
+            pages = listing_pages(ctx, form)
+            before = snapshot_files(ctx, pages)
 
-            for tag, blob, mime in MIME_MATRIX:
+            written = {}
+            for tag, probe_name, mime in MIME_MATRIX:
                 req_count += 1
                 if not stage_budget_ok(ctx, 5, req_count):
                     break
-                polite_delay(0.3, 1.0)
-                probe_name = f"m{tag}.jpg"
+                polite_delay(0.3, 0.8)
+
                 try:
+                    blob = jpeg_bytes()
                     if mime:
                         files = {field_name: (probe_name, blob, mime)}
                     else:
@@ -55,21 +59,27 @@ class S5Gates(BaseStage):
                     record_status(ctx, res.status_code)
 
                     stored_url, stored_filename = locate_stored_file(
-                        ctx, res, probe_name, blob, action_url=action_url, strict=False
+                        ctx, res, probe_name, blob,
+                        action_url=action_url, strict=False,
+                        before_snapshot=before, pages=pages
                     )
                     written[tag] = (stored_url, stored_filename, res.status_code)
+                    print(f"         MIME[{tag}] {probe_name} -> {'STORED' if stored_url else 'REJECTED'}")
                 except Exception as e:
                     print(f"         [!] Error MIME test {tag}: {e}")
                     written[tag] = (None, None, 0)
 
-            ok_tags = [t for t, (u, fn, st) in written.items() if u]
+            result = {t: bool(v[0]) for t, v in written.items()}
+            ctx.phpinfo["mime_matrix"] = result
+            print(f"      -> MIME matrix: {result}")
 
+            ok_tags = [t for t, (u, fn, st) in written.items() if u]
             if not ok_tags:
                 print("         [X] G-C GAGAL: tidak ada file probe yang tersimpan. Lanjut form berikutnya...")
                 continue
 
-            # P5-2: deteksi MIME gate
-            if "image" in ok_tags and "no-type" not in ok_tags and "octet" not in ok_tags:
+            # P6-2: G-MIME True kalau hanya image yang lolos, ATAU image lolos sementara octet gagal
+            if result.get("image") and not result.get("octet"):
                 ctx.gates["G-MIME"] = True
                 print("         [v] G-MIME TERDETEKSI: server hanya menerima image/jpeg")
             else:

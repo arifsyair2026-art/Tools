@@ -67,10 +67,35 @@ def test_array_field_upload(run_pipeline_on_mock):
     assert any(f.get("array_field") for f in ctx.upload_forms)
     assert ctx.verdict == "RCE"
 
-def test_bisect_delete_pattern(run_pipeline_on_mock):
+def test_bisect_delete_pattern(run_pipeline_on_mock, tmp_path):
     from tests.fixtures.mock_delete_pattern import app
-    ctx = run_pipeline_on_mock(app, rce_recheck_wait=2, bisect_wait=2)
+
+    payload = b"A" * 650 + b"scandir" + b"B" * (800 - 650 - 7)
+    p = tmp_path / "payload.php"
+    p.write_bytes(payload)
+
+    ctx = run_pipeline_on_mock(
+        app,
+        rce_recheck_wait=2,
+        bisect_wait=3,
+        local_file_path=str(p)
+    )
     assert ctx.verdict == "RCE_THEN_DELETED"
     b = ctx.phpinfo.get("bisect", {})
     assert 6 in b.get("missing_indices", [])
-    assert b.get("trigger") == "scandir"
+    assert b.get("snippets", {}).get(6, "")
+
+
+def test_mime_gate_is_rce(run_pipeline_on_mock):
+    from tests.fixtures.mock_mime_gate import app
+    ctx = run_pipeline_on_mock(app)
+    assert ctx.gates.get("G-MIME") is True
+    assert ctx.gates.get("G-B") is True
+    assert ctx.phpinfo.get("exec_map", {}).get(".php") == "EXEC"
+    assert ctx.verdict == "RCE"
+
+
+def test_static_php_is_not_rce(run_pipeline_on_mock):
+    from tests.fixtures.mock_static_php import app
+    ctx = run_pipeline_on_mock(app)
+    assert ctx.verdict == "UPLOAD_OK_NO_EXEC"

@@ -27,9 +27,19 @@ def run_pipeline_on_mock(monkeypatch):
         }
     )
 
-    def _run(flask_app, username="admin", password="password", persist=False, rce_recheck_wait=None, bisect_wait=None):
+    def _run(flask_app, username="admin", password="password", persist=False,
+             rce_recheck_wait=None, bisect_wait=None, local_file_path=None):
         os.environ["RCE_RECHECK_WAIT"] = str(0 if rce_recheck_wait is None else rce_recheck_wait)
         os.environ["BISECT_WAIT"] = str(0 if bisect_wait is None else bisect_wait)
+        os.environ["POLITE_DELAY"] = "0"
+
+        removed_dirs = []
+        for d in os.listdir("."):
+            if d.startswith("mock_") and d.endswith("_uploads") and os.path.isdir(d):
+                removed_dirs.append(d)
+                shutil.rmtree(d, ignore_errors=True)
+        for d in removed_dirs:
+            os.makedirs(d, exist_ok=True)
 
         port = _free_port()
         srv = make_server("127.0.0.1", port, flask_app)
@@ -43,6 +53,7 @@ def run_pipeline_on_mock(monkeypatch):
         os.environ["DYNAMIC_PWD"] = password
         ctx = ScanContext(target=t, client=get_advanced_client(base_url=base))
         ctx.persist_mode = persist
+        ctx.local_file_path = local_file_path
 
         run_scan(ctx)
         srv.shutdown()
