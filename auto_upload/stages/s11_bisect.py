@@ -7,6 +7,7 @@ import string
 from core.stage import BaseStage
 from core.context import ScanContext
 from core.http import record_status, polite_delay
+from stages.s6_control import locate_stored_file, snapshot_files, listing_pages
 
 
 def build_chunks(ctx: ScanContext, max_parts=8):
@@ -16,13 +17,11 @@ def build_chunks(ctx: ScanContext, max_parts=8):
         with open(ctx.local_file_path, "rb") as f:
             src = f.read()
     if not src:
-        src = b'<?php echo "DEFAULT-CHUNK"; ?>'
+        src = b'<?php echo 7*191; // PAYLOAD-DEFAULT'
+        src = src + b"A" * max(0, 4096 - len(src))      # P7-9: default 4 KB
 
-    if len(src) <= max_parts:
-        parts = [src[i:i + 1] for i in range(len(src))]
-    else:
-        size = max(1, (len(src) + max_parts - 1) // max_parts)
-        parts = [src[i:i + size] for i in range(0, len(src), size)][:max_parts]
+    size = max(1, (len(src) + max_parts - 1) // max_parts)
+    parts = [src[i:i + size] for i in range(0, len(src), size)][:max_parts]
 
     return [p + f"\n// CHUNK{i}\n".encode() for i, p in enumerate(parts)]
 
@@ -50,6 +49,7 @@ class S11Bisect(BaseStage):
         base = str(ctx.target.base_url).rstrip("/")
 
         chunks = build_chunks(ctx)
+        pages = listing_pages(ctx, form)                      # P7-9: baseline
         print(f"      -> {len(chunks)} potongan dari payload asli")
 
         token = "".join(random.choices(string.ascii_lowercase + string.digits, k=6))
@@ -60,20 +60,18 @@ class S11Bisect(BaseStage):
             polite_delay(0.2, 0.5)
             files = {field_name: (fname, chunk, "image/jpeg")}
             try:
+                before = snapshot_files(ctx, pages)            # P7-9: diff per chunk
                 res = ctx.client.post(action_url, files=files, data=data_fields, headers=ajax_headers)
                 record_status(ctx, res.status_code)
-                url = None
-                m = re.search(r"""["']?([\w\-/\.%]*""" + re.escape(fname) + r""")["']?""", res.text)
-                if m:
-                    url = base + "/" + m.group(1).lstrip("/")
-                else:
-                    for d in ["/uploads/gallery/", "/uploads/", "/files/", "/gallery/"]:
-                        cand = base + d + fname
-                        vr = ctx.client.get(cand)
-                        if vr.status_code == 200:
-                            url = cand
-                            break
-                uploaded.append((idx, fname, url, chunk))
+                # chunk bx*.php dieksekusi server -> strict=False (keberadaan)
+                url, stored = locate_stored_file(
+                    ctx, res, fname, chunk,
+                    action_url=action_url, strict=False,
+                    before_snapshot=before, pages=pages,
+                )
+                if not url:
+                    print(f"      [!] Chunk {idx} tidak tersimpan saat upload")
+                uploaded.append((idx, stored or fname, url, chunk))
             except Exception as e:
                 print(f"      [!] Error upload chunk {idx}: {e}")
 

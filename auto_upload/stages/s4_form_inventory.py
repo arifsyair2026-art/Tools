@@ -6,7 +6,7 @@ from selectolax.lexbor import LexborHTMLParser as HTMLParser
 from core.stage import BaseStage
 from core.context import ScanContext
 from urllib.parse import urljoin, urlparse
-from core.http import record_status, stage_budget_ok
+from core.http import record_status, stage_budget_ok, polite_delay
 
 class S4FormInventory(BaseStage):
     @property
@@ -46,7 +46,7 @@ class S4FormInventory(BaseStage):
                 break
             url = pending[i]
             i += 1
-            time.sleep(random.uniform(0.3, 1.0))
+            polite_delay(0.3, 1.0)        # P7-5: hormati POLITE_DELAY=0
             try:
                 res = ctx.client.get(url)
                 record_status(ctx, res.status_code)

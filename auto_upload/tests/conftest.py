@@ -41,6 +41,15 @@ def run_pipeline_on_mock(monkeypatch):
         for d in removed_dirs:
             os.makedirs(d, exist_ok=True)
 
+        # P7-11: pastikan UPLOAD_DIR milik fixture yang dipakai benar-benar ada.
+        # Tanpa ini, tes kedua yang memakai app yang sama gagal save() karena
+        # direktori modul-level-nya sudah dihapus teardown tes sebelumnya.
+        import sys as _sys
+        _mod = _sys.modules.get(getattr(flask_app, "__module__", ""), None)
+        _ud = getattr(_mod, "UPLOAD_DIR", None)
+        if _ud:
+            os.makedirs(_ud, exist_ok=True)
+
         port = _free_port()
         srv = make_server("127.0.0.1", port, flask_app)
         threading.Thread(target=srv.serve_forever, daemon=True).start()

@@ -4,6 +4,7 @@ import re
 import time
 import hashlib
 import random
+import string
 from core.stage import BaseStage
 from core.context import ScanContext
 from core.http import record_status, polite_delay, stage_budget_ok
@@ -13,7 +14,8 @@ PROBE = b"<?php echo 7*191; ?>"
 EXEC_MAP_EXTS = [".php", ".php5", ".phtml", ".php2", ".php7", ".phar", ".inc", ".shtml"]
 
 
-def find_probe_file(ctx, res, final_filename, ext, pages, before_snapshot, action_url):
+def find_probe_file(ctx, res, final_filename, ext, pages, before_snapshot, action_url,
+                    exclude_names=()):
     """P6-3: cari file probe baru, abaikan file yang sudah ada sebelum upload."""
     base = str(ctx.target.base_url).rstrip("/")
     ext_clean = ext.lstrip(".")
@@ -41,6 +43,9 @@ def find_probe_file(ctx, res, final_filename, ext, pages, before_snapshot, actio
             if not _is_new(c):
                 continue
             low = c.lower()
+            base_name = c.rsplit("/", 1)[-1].lower()
+            if base_name in exclude_names:      # P7-7: action script bukan probe
+                continue
             if any(bad in low for bad in ("index", "config", "logout", "login",
                                            "header", "footer", "main.", "home.")):
                 continue
@@ -139,13 +144,17 @@ class S7Payload(BaseStage):
 
         before = snapshot_files(ctx, pages)
 
+        # P7-7: nama probe unik per run + action script dikecualikan
+        tok = "".join(random.choices(string.ascii_lowercase + string.digits, k=6))
+        sent_exclude = {action_url.rstrip("/").rsplit("/", 1)[-1].lower()}
+
         for ext in EXEC_MAP_EXTS:
             req_count += 1
             if not stage_budget_ok(ctx, 7, req_count):
                 print("      [!] Budget request Tahap 7 habis atau diblokir. Berhenti.")
                 break
 
-            final_filename = f"probe{ext}"
+            final_filename = f"probe{tok}{ext}"
             polite_delay(0.5, 1.2)
 
             try:
@@ -161,12 +170,14 @@ class S7Payload(BaseStage):
                 record_status(ctx, res.status_code)
 
                 stored_url = find_probe_file(
-                    ctx, res, final_filename, ext, pages, before, action_url
+                    ctx, res, final_filename, ext, pages, before, action_url,
+                    exclude_names=sent_exclude
                 )
 
                 if not stored_url:
-                    exec_map[ext] = "404"
-                    print(f"         {ext:8s} -> 404")
+                    # P7-7: 'tidak ditemukan' BUKAN 'file tidak ada'
+                    exec_map[ext] = "NOT_FOUND"
+                    print(f"         {ext:8s} -> NOT_FOUND")
                     continue
 
                 vr = ctx.client.get(stored_url)
@@ -202,7 +213,7 @@ class S7Payload(BaseStage):
 
             except Exception as e:
                 print(f"         [!] Error probe {ext}: {e}")
-                exec_map[ext] = "404"
+                exec_map[ext] = "ERROR"
 
         ctx.phpinfo["exec_map"] = exec_map
 

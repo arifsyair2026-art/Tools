@@ -1,4 +1,5 @@
 # stages/s6_control.py
+import os
 import re
 import random
 import string
@@ -58,34 +59,37 @@ def listing_pages(ctx, form):
 def locate_stored_file(ctx, res, sent_filename, expected_content,
                        action_url=None, strict=True,
                        before_snapshot=None, pages=None):
-    """Cari URL file tersimpan: response, listing diff, autoindex, blind probing."""
+    """Cari URL file tersimpan: response, listing diff, autoindex, blind probing.
+
+    strict=True  -> isi file harus IDENTIK dengan yang dikirim (bukti raw store).
+    strict=False -> untuk file yang DIEKSEKUSI server (loader, chunk): isinya
+                    berubah atau 0 byte, jadi yang dicari hanya keberadaan.
+                    Kandidat yang isinya identik tetap diprioritaskan, supaya
+                    file lain yang kebetulan baru (mis. probe lain) tidak
+                    terpilih sebagai "file kita".
+    """
+    # P7-1/2/3: satu daftar kandidat, satu loop penilai
     base = str(ctx.target.base_url).rstrip("/")
+    cap = 30
+    used = 0
+
+    candidates = []
+
+    def _push(c):
+        if c and c not in candidates:
+            candidates.append(c)
 
     # 1. Nama persis di response, lalu kandidat umum
-    candidates = []
     for c in re.findall(r"""["']?([\w\-/\.%]*""" + re.escape(sent_filename) + r""")["']?""", res.text):
-        if c not in candidates:
-            candidates.append(c)
+        _push(c)
     for c in re.findall(r"""["']?([\w\-/\.%]+\.(?:txt|php\d?|phtml|phar|jpg|jpeg|png|gif|inc|shtml))["']?""", res.text):
-        if c not in candidates:
-            candidates.append(c)
+        _push(c)
 
     if before_snapshot is not None:
-        candidates = [
-            c for c in candidates
-            if c.rsplit("/", 1)[-1] not in before_snapshot
-        ]
+        candidates = [c for c in candidates
+                      if c.rsplit("/", 1)[-1] not in before_snapshot]
 
-    for cand in candidates:
-        test_url = cand if cand.startswith("http") else base + "/" + cand.lstrip("/")
-        try:
-            vr = ctx.client.get(test_url)
-            if vr.status_code == 200 and (vr.content == expected_content if strict else len(vr.content) > 0):
-                return test_url, cand.split("/")[-1]
-        except Exception:
-            pass
-
-    # 2. P6-1: Listing diff (kalau response 302 tanpa URL / rename uniqid)
+    # 2. Listing diff (response 302 tanpa URL / rename uniqid)
     if before_snapshot is not None and pages:
         after = snapshot_files(ctx, pages)
         new_files = after - before_snapshot
@@ -96,32 +100,20 @@ def locate_stored_file(ctx, res, sent_filename, expected_content,
             action_dir = "/"
         dirs = [action_dir, "/uploads/gallery/", "/uploads/", "/gallery/",
                 "/files/", "/images/", "/media/", "/assets/", "/"]
-        seen_dir = set()
-        for name in new_files:
+        # P7-3: nama berekstensi SAMA diuji lebih dulu; file baru lain dengan
+        # ekstensi berbeda sering milik probe lain, bukan milik kita.
+        sent_ext = os.path.splitext(sent_filename)[1].lower()
+        ordered = ([n for n in new_files if sent_ext and n.lower().endswith(sent_ext)]
+                   + [n for n in new_files
+                      if not (sent_ext and n.lower().endswith(sent_ext))])
+        for name in ordered:
             for d in dirs:
-                if d in seen_dir:
-                    continue
-                seen_dir.add(d)
-                cand = base + d + name
-                try:
-                    vr = ctx.client.get(cand)
-                    if vr.status_code == 200 and (vr.content == expected_content if strict else len(vr.content) > 0):
-                        print(f"      [v] Ditemukan lewat listing diff: {cand}")
-                        return cand, name
-                except Exception:
-                    pass
+                _push(base + d + name)
 
     # 3. Autoindex
-    autoindex_files = ctx.phpinfo.get("autoindex_files", {})
-    for d, files in autoindex_files.items():
+    for d, files in (ctx.phpinfo.get("autoindex_files") or {}).items():
         if sent_filename in files:
-            test_url = base + d + sent_filename
-            try:
-                vr = ctx.client.get(test_url)
-                if vr.status_code == 200 and (vr.content == expected_content if strict else len(vr.content) > 0):
-                    return test_url, sent_filename
-            except Exception:
-                pass
+            _push(base + d + sent_filename)
 
     # 4. Blind probing dengan nama yang dikirim
     if action_url:
@@ -129,23 +121,49 @@ def locate_stored_file(ctx, res, sent_filename, expected_content,
         action_dir = "/".join(parsed_action.path.split("/")[:-1]) + "/"
     else:
         action_dir = "/"
-    possible_dirs = [action_dir, "/uploads/", "/files/", "/doc/",
-                     "/media/", "/images/", "/assets/", "/gallery/", "/uploads/gallery/"]
-    seen = set()
-    for d in possible_dirs:
-        if d in seen:
-            continue
-        seen.add(d)
-        test_url = base + d + sent_filename
+    for d in [action_dir, "/uploads/", "/files/", "/doc/",
+              "/media/", "/images/", "/assets/", "/gallery/", "/uploads/gallery/"]:
+        _push(base + d + sent_filename)
+
+    # P7-4: buang kandidat yang SUDAH tercatat sebagai artefak scan ini
+    # (probe s5/s6/s7). Tanpa ini, loader bisa "menemukan" probe .php milik
+    # s7 karena keduanya sama-sama 200 dengan isi yang tidak identik.
+    known = set()
+    for a in getattr(ctx, "attempts", []) or []:
+        u = a.get("url") or ""
+        if u.startswith("http"):
+            known.add(u)
+    if known:
+        candidates = [c for c in candidates
+                      if (c if c.startswith("http") else base + "/" + c.lstrip("/")) not in known]
+
+    # P7-3: kandidat berekstensi sama diprioritaskan di SEMUA sumber
+    sent_ext = os.path.splitext(sent_filename)[1].lower()
+    if sent_ext:
+        same = [c for c in candidates if c.rsplit("/", 1)[-1].lower().endswith(sent_ext)]
+        other = [c for c in candidates if c not in same]
+        candidates = same + other
+
+    fallback = None
+    for cand in candidates:
+        if used >= cap:
+            break
+        used += 1
+        url = cand if cand.startswith("http") else base + "/" + cand.lstrip("/")
         try:
-            vr = ctx.client.get(test_url)
-            if vr.status_code == 200 and (vr.content == expected_content if strict else len(vr.content) > 0):
-                return test_url, sent_filename
+            vr = ctx.client.get(url)
         except Exception:
-            pass
+            continue
+        if vr.status_code != 200:
+            continue
+        if expected_content is not None and vr.content == expected_content:
+            return url, cand.rsplit("/", 1)[-1]
+        if not strict and fallback is None:
+            fallback = (url, cand.rsplit("/", 1)[-1])
 
+    if fallback:
+        return fallback
     return None, None
-
 
 class S6Control(BaseStage):
     @property
@@ -198,6 +216,14 @@ class S6Control(BaseStage):
 
                 ctx.gates["stored_name"] = stored_filename
                 ctx.gates["stored_url"] = stored_url
+                ctx.attempts.append({                       # P7-4: artefak kontrol
+                    "kind": "control",
+                    "filename": stored_filename,
+                    "posted_to": action_url,
+                    "url": stored_url,
+                    "marker": "control-jpeg",
+                    "status": res.status_code,
+                })
 
                 if stored_filename == sent_filename:
                     ctx.gates["G-A"] = True

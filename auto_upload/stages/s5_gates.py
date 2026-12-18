@@ -1,4 +1,6 @@
 # stages/s5_gates.py
+import random
+import string
 from core.stage import BaseStage
 from core.context import ScanContext
 from core.http import record_status, polite_delay, stage_budget_ok
@@ -41,8 +43,14 @@ class S5Gates(BaseStage):
             pages = listing_pages(ctx, form)
             before = snapshot_files(ctx, pages)
 
+            # P7-6: nama probe WAJIB unik per run. Nama statis membuat run
+            # kedua melihat artefak run pertama di snapshot -> REJECTED palsu.
+            tok = "".join(random.choices(string.ascii_lowercase + string.digits, k=6))
+            matrix = [(tag, name.replace("mprobe", "mprobe" + tok), mime)
+                      for tag, name, mime in MIME_MATRIX]
+
             written = {}
-            for tag, probe_name, mime in MIME_MATRIX:
+            for tag, probe_name, mime in matrix:
                 req_count += 1
                 if not stage_budget_ok(ctx, 5, req_count):
                     break
@@ -64,6 +72,15 @@ class S5Gates(BaseStage):
                         before_snapshot=before, pages=pages
                     )
                     written[tag] = (stored_url, stored_filename, res.status_code)
+                    if stored_url:                          # P7-6: catat artefak
+                        ctx.attempts.append({
+                            "kind": "mime-probe",
+                            "filename": stored_filename,
+                            "posted_to": action_url,
+                            "url": stored_url,
+                            "marker": tag,
+                            "status": res.status_code,
+                        })
                     print(f"         MIME[{tag}] {probe_name} -> {'STORED' if stored_url else 'REJECTED'}")
                 except Exception as e:
                     print(f"         [!] Error MIME test {tag}: {e}")

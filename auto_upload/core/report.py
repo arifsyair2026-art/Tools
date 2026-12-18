@@ -61,7 +61,9 @@ def generate_report(ctx: ScanContext):
     # bisect
     b = ctx.phpinfo.get("bisect")
     if b:
-        print(f"\n  ✂️  Bisect: missing={b.get('missing_indices')} trigger={b.get('trigger')}")
+        print(f"\n  ✂️  Bisect: missing={b.get('missing_indices')} of {b.get('total_chunks')}")
+        for idx, snip in (b.get("snippets") or {}).items():
+            print(f"       chunk {idx}: {snip[:80]!r}")
 
     # artefacts
     arts = _collect_artifacts(ctx)
