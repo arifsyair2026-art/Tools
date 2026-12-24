@@ -1,0 +1,18 @@
+
+ Date: 2026-12-09 20:56:38 <------------------------------> NOT UPLOAD
+ Status: CREDENTIAL_BYPASS
+ Target: https://ginine.my.id/admin
+ Payload: admin:admin123
+ Final URL: https://ginine.my.id/admin/dashboard.php
+ Title: Dashboard
+ Bukti: marker autentikasi terlihat
+=============================================
+
+ Date: 2026-12-09 20:57:12 <------------------------------> DONE
+ Status: CREDENTIAL_BYPASS
+ Target: https://inboundxhub.com/admin
+ Payload: admin:admin123
+ Final URL: https://inboundxhub.com/wp-admin/
+ Title: Dashboard ‹ Impact Evo Video Site — WordPress
+ Bukti: marker autentikasi terlihat
+=============================================

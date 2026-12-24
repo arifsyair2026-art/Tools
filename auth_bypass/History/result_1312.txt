@@ -1,0 +1,28 @@
+
+
+ Date: 2026-12-11 22:51:37 <------------------------------> NOT UPLOAD
+ Status: CREDENTIAL_BYPASS
+ Target: https://finder.in.ua/admin/login.php
+ Payload: admin:admin123
+ Final URL: https://finder.in.ua/admin/index.php
+ Title: Адмін-панель - Finder Україна
+ Bukti: marker autentikasi terlihat
+=============================================
+
+ Date: 2026-12-12 00:25:31 <------------------------------> NOT UPLOAD
+ Status: CREDENTIAL_BYPASS
+ Target: https://keis.kg/admin/login.php
+ Payload: admin:admin123
+ Final URL: https://keis.kg/admin/main/index.php
+ Title: Админка
+ Bukti: marker autentikasi terlihat
+=============================================
+
+ Date: 2026-12-11 19:43:56 <------------------------------> NOT UPLOAD
+ Status: CREDENTIAL_BYPASS
+ Target: https://tophilbett-telegram.icu/admin/
+ Payload: admin:admin123
+ Final URL: https://tophilbett-telegram.icu/admin/index.php
+ Title: Admin Panel - ROJ KEBAB
+ Bukti: marker autentikasi terlihat
+=============================================

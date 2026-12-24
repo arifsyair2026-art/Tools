@@ -1,0 +1,90 @@
+
+ Date: 2026-12-13 19:58:04 <------------------------------> NOT VULN
+ Status: CREDENTIAL_BYPASS
+ Target: https://2mira.kz/admin
+ Payload: admin:admin123
+ Final URL: https://2mira.kz/admin/index.php
+ Title: Админ-панель - 2Mira
+ Bukti: marker autentikasi terlihat
+=============================================
+
+ Date: 2026-12-13 20:04:58 <------------------------------> NOT VULN
+ Status: CREDENTIAL_BYPASS
+ Target: https://opiniseruyan.site/admin
+ Payload: admin:admin123
+ Final URL: https://opiniseruyan.site/admin/index.php
+ Title: Dashboard — Admin OPINI SERUYAN
+ Bukti: marker autentikasi terlihat
+=============================================
+
+ Date: 2026-12-13 20:30:03 <------------------------------> NOT VULN
+ Status: CREDENTIAL_BYPASS
+ Target: https://sulu8.xyz/admin/login.php
+ Payload: admin:admin123
+ Final URL: https://sulu8.xyz/admin/index.php
+ Title: 综合CMS控制台
+ Bukti: marker autentikasi terlihat
+=============================================
+
+ Date: 2026-12-13 20:30:15 <------------------------------> DONE
+ Status: CREDENTIAL_BYPASS
+ Target: https://udsfoundation.us/admin
+ Payload: admin:admin123
+ Final URL: https://udsfoundation.us/admin/index.php
+ Title: Dashboard | UDS Admin
+ Bukti: marker autentikasi terlihat
+=============================================
+
+ Date: 2026-12-13 20:53:48 <------------------------------> PROSES
+ Status: CREDENTIAL_BYPASS
+ Target: https://foodreviewplus.id/admin
+ Payload: admin:admin123
+ Final URL: https://foodreviewplus.id/admin/dashboard.php
+ Title: FoodReview+ CMS
+ Bukti: marker autentikasi terlihat
+=============================================
+
+ Date: 2026-12-13 21:11:11 <------------------------------> PROSES
+ Status: CREDENTIAL_BYPASS
+ Target: https://mall.sinothaimart.com/admin
+ Payload: admin:admin123
+ Final URL: https://mall.sinothaimart.com/admin/index.php
+ Title: Admin Dashboard - Sino Thai Mart
+ Bukti: marker autentikasi terlihat
+=============================================
+
+ Date: 2026-12-13 21:16:56 <------------------------------> NOT VULN
+ Status: CREDENTIAL_BYPASS
+ Target: https://dbnegombo.com/admin
+ Payload: admin:admin123
+ Final URL: https://dbnegombo.com/admin/dashboard.php
+ Title: Admin Dashboard
+ Bukti: marker autentikasi terlihat
+=============================================
+
+ Date: 2026-12-13 21:20:16 <------------------------------> NOT VULN
+ Status: CREDENTIAL_BYPASS
+ Target: https://dexi-mechpropellets.com/admin
+ Payload: admin:admin123
+ Final URL: https://dexi-mechpropellets.com/admin/index.php
+ Title: Admin - Blog Management
+ Bukti: marker autentikasi terlihat
+=============================================
+
+ Date: 2026-12-13 21:33:25 <------------------------------> NOT VULN
+ Status: CREDENTIAL_BYPASS
+ Target: https://propertyverifiers.com/admin
+ Payload: admin:admin123
+ Final URL: https://propertyverifiers.com/admin/index.php
+ Title: Admin Dashboard - Property Verifiers
+ Bukti: marker autentikasi terlihat
+=============================================
+
+ Date: 2026-12-13 22:02:32
+ Status: CREDENTIAL_BYPASS
+ Target: https://qplusfood.com/admin
+ Payload: admin:admin
+ Final URL: https://qplusfood.com/admin/index.php
+ Title: QPLUS FOOD
+ Bukti: marker autentikasi terlihat
+=============================================
