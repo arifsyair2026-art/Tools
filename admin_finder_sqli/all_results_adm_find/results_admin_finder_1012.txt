@@ -1,0 +1,1490 @@
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=44%
+https://jessicafooddietetique.com/admin
+https://jessicafooddietetique.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=56%
+https://rohgraphics.com/admin
+https://rohgraphics.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://bigwonders.in/admin
+https://bigwonders.in/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://sunrisedentalclinics.com/admin
+https://sunrisedentalclinics.com/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=22%
+https://fivestarmax.pk/admin/
+
+#   total=9 wildcard=4 redirect_root=0 weak=0 errors=0 dominant=33%
+https://justikalo.com.br/admin
+https://justikalo.com.br/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=22%
+https://thecognitivedesk.com/admin
+
+#   total=9 wildcard=0 redirect_root=0 weak=4 errors=0 dominant=50%
+https://ppsusecg.com/admin
+https://ppsusecg.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://cariana.ca/admin
+https://cariana.ca/admin/
+
+#   total=9 wildcard=0 redirect_root=0 weak=1 errors=0 dominant=50%
+https://ofertasdathalita.online/admin
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=22%
+https://abdellatif-legal.com/admin
+https://abdellatif-legal.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+http://kiryu-oyacoco.jp/admin
+http://kiryu-oyacoco.jp/admin/
+
+#   total=9 wildcard=0 redirect_root=0 weak=7 errors=0 dominant=22%
+https://shpulka.te.ua/admin
+https://shpulka.te.ua/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=67%
+http://nisekocc.jp/admin
+http://nisekocc.jp/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://promtkan.com.ua/admin
+https://promtkan.com.ua/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://udefenders.org.ua/admin
+https://udefenders.org.ua/admin/
+
+#   total=9 wildcard=5 redirect_root=0 weak=0 errors=0 dominant=11%
+https://tottori-church.info/admin
+https://tottori-church.info/admin/login.php
+https://tottori-church.info/backend
+https://tottori-church.info/cp
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://bytecust.com/admin
+https://bytecust.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://miltepa.com.ua/admin
+https://miltepa.com.ua/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=1 errors=0 dominant=11%
+https://kids-valley.org/admin
+https://kids-valley.org/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://miltepa.com/admin
+https://miltepa.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+http://kiryufashionweek.jp/admin
+http://kiryufashionweek.jp/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://wirtualnedrzewa.pl/admin
+https://wirtualnedrzewa.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://mowieimysle.pl/admin
+https://mowieimysle.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://restannamaria.pl/admin
+https://restannamaria.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://ottaviano.pl/admin
+https://ottaviano.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://pokojelawenda.pl/admin
+https://pokojelawenda.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://lookingood.pl/admin
+https://lookingood.pl/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+https://trojcagold.com/admin
+https://trojcagold.com/admin/
+https://trojcagold.com/admin/login.php
+
+#   total=7 wildcard=4 redirect_root=0 weak=0 errors=2 dominant=43%
+https://dekori.eu/admin
+https://dekori.eu/admin/
+https://dekori.eu/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://beer-bazaar.pl/admin
+https://beer-bazaar.pl/admin/
+
+#   total=9 wildcard=5 redirect_root=0 weak=1 errors=0 dominant=33%
+https://sellexin.com/admin
+https://sellexin.com/admin/
+https://sellexin.com/admin/login.php
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=11%
+https://asiango.pl/admin
+https://asiango.pl/admin/
+
+#   total=9 wildcard=5 redirect_root=0 weak=1 errors=0 dominant=33%
+https://armille.pl/admin
+https://armille.pl/admin/
+https://armille.pl/admin/login.php
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+http://dmffurniture.pl/admin
+http://dmffurniture.pl/admin/
+http://dmffurniture.pl/admin/login.php
+
+#   total=9 wildcard=5 redirect_root=0 weak=2 errors=0 dominant=50%
+http://listyprzewozowe.pl/admin
+http://listyprzewozowe.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://iterapiatsr.pl/admin
+https://iterapiatsr.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=33%
+https://one-click-return.pl/admin
+https://one-click-return.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://lafinstitute.org/admin
+https://lafinstitute.org/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://puckglas.com/admin
+https://puckglas.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://cormedica.com.pl/admin
+https://cormedica.com.pl/admin/
+
+#   total=9 wildcard=5 redirect_root=0 weak=0 errors=0 dominant=100%
+https://parafia.rawa-maz.pl/admin
+https://parafia.rawa-maz.pl/admin.php
+https://parafia.rawa-maz.pl/admin/
+https://parafia.rawa-maz.pl/admin_login.php
+
+#   total=9 wildcard=5 redirect_root=0 weak=2 errors=0 dominant=33%
+https://sylmar.pl/admin
+https://sylmar.pl/admin/
+
+#   total=9 wildcard=8 redirect_root=0 weak=0 errors=0 dominant=100%
+https://mitrasumbagsel.com/admin
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=11%
+https://lunos-app.com/admin
+https://lunos-app.com/admin/
+https://lunos-app.com/admin/login.php
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=60%
+https://fachowcyonlinekatalog.pl/admin
+https://fachowcyonlinekatalog.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://maweindia.com/admin
+https://maweindia.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=1 errors=0 dominant=50%
+https://carikoko.com/admin.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=1 errors=0 dominant=50%
+https://abouttimejournal.co.uk/admin.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://bankleymill.co.uk/admin
+https://bankleymill.co.uk/admin/
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=33%
+https://provenwholesalesourcing.com/admin
+https://provenwholesalesourcing.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://fuerstandmortimer.com/admin
+https://fuerstandmortimer.com/admin/
+
+#   total=9 wildcard=8 redirect_root=0 weak=0 errors=0 dominant=100%
+https://tenglonjfg.cn/admin.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=33%
+https://think-green.com.pl/admin
+https://think-green.com.pl/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+http://nszzfsgraciborz.pl/admin
+http://nszzfsgraciborz.pl/admin/
+http://nszzfsgraciborz.pl/admin/login.php
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=60%
+https://directosteo.com/admin
+https://directosteo.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+http://komputery-dpi.com.pl/admin
+http://komputery-dpi.com.pl/admin/
+
+#   total=9 wildcard=0 redirect_root=0 weak=7 errors=0 dominant=22%
+https://almex-ironhouse.eu/admin
+https://almex-ironhouse.eu/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=33%
+https://smartwaste24.co.uk/admin
+https://smartwaste24.co.uk/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://bangerpark.com/admin
+https://bangerpark.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://wolfring.pl/admin
+https://wolfring.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://giftprints.pl/admin
+https://giftprints.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://zastodola.pl/admin
+https://zastodola.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://solewellstore.com/admin
+https://solewellstore.com/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=67%
+https://mskolimowski.eu/admin
+https://mskolimowski.eu/admin/
+https://mskolimowski.eu/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=60%
+https://pokrowce.net/admin
+https://pokrowce.net/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=44%
+https://cannaxoil.com.pl/admin
+https://cannaxoil.com.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=56%
+https://akorhouse.pl/admin
+https://akorhouse.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://sensiscare.com/admin
+https://sensiscare.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://loslandecos.pl/admin
+https://loslandecos.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+http://rontok.pl/admin
+http://rontok.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://rej.waw.pl/admin
+https://rej.waw.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://ryszardmanczak.pl/admin
+https://ryszardmanczak.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://kamien-ozdobny.pl/admin
+https://kamien-ozdobny.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://polishmortgage.pl/admin
+https://polishmortgage.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://starastepnica.pl/admin
+https://starastepnica.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://projektadam.pl/admin
+https://projektadam.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://kiwijazda.pl/admin
+https://kiwijazda.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+http://biurokaczmarek.pl/admin
+http://biurokaczmarek.pl/admin/
+
+#   total=9 wildcard=0 redirect_root=0 weak=7 errors=0 dominant=22%
+https://glogowski.net.pl/admin
+https://glogowski.net.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://dwjarosze.pl/admin
+https://dwjarosze.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://ekolblysk.slupsk.pl/admin
+https://ekolblysk.slupsk.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://drukcyfrowy.warszawa.pl/admin
+https://drukcyfrowy.warszawa.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://ivyduo.pl/admin
+https://ivyduo.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://andjoyszkola.pl/admin
+https://andjoyszkola.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://terapiawwodzie.pl/admin
+https://terapiawwodzie.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://egzamin-wpa.pl/admin
+https://egzamin-wpa.pl/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=33%
+http://grunwaldzka119.pl/admin
+http://grunwaldzka119.pl/admin.php
+http://grunwaldzka119.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+http://welonfoto.pl/admin
+http://welonfoto.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://humancenteredstrategies.com/admin
+https://humancenteredstrategies.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://rserwis.pl/admin
+https://rserwis.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://ringo-sklep.pl/admin
+https://ringo-sklep.pl/admin/
+
+#   total=9 wildcard=0 redirect_root=0 weak=7 errors=0 dominant=22%
+https://omsweetom.pl/admin
+https://omsweetom.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://grupaql.pl/admin
+https://grupaql.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://parafiabrzezie-kronenberg.pl/admin
+https://parafiabrzezie-kronenberg.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://emiliabanaszczyk.pl/admin
+https://emiliabanaszczyk.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=33%
+https://mentiselit.pl/admin
+https://mentiselit.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://hydraulikgarwolin.com.pl/admin
+https://hydraulikgarwolin.com.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://smartmove24.co.uk/admin
+https://smartmove24.co.uk/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://krejzolka-karolka.pl/admin
+https://krejzolka-karolka.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+http://mubezpieczenia.com.pl/admin
+http://mubezpieczenia.com.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=33%
+https://smartsystem.info.pl/admin
+https://smartsystem.info.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://psiport.pl/admin
+https://psiport.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://przyczepykempingowefides.pl/admin
+https://przyczepykempingowefides.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://pomorskieapartamenty.pl/admin
+https://pomorskieapartamenty.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+http://tomaszowoptyk.pl/admin
+http://tomaszowoptyk.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+http://caro-ubezpieczenia.pl/admin
+http://caro-ubezpieczenia.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://awaryjne-otwieranie-bieszczady.pl/admin
+https://awaryjne-otwieranie-bieszczady.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://zskowal.pl/admin
+https://zskowal.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://dream-wheels.pl/admin
+https://dream-wheels.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://sszpitalne.edu.pl/admin
+https://sszpitalne.edu.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://robertwardzinski.pl/admin
+https://robertwardzinski.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=44%
+https://mm-rent.pl/admin
+https://mm-rent.pl/admin/
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=60%
+http://lorenakrakow.pl/admin
+http://lorenakrakow.pl/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=1 errors=0 dominant=22%
+https://gecos.pl/admin
+https://gecos.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://yomed.pl/admin
+https://yomed.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://symbiocapital.com/admin
+https://symbiocapital.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://pangazik.pl/admin
+https://pangazik.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=33%
+https://studiomalinowa13.pl/admin
+https://studiomalinowa13.pl/admin/
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=33%
+https://paskola-fin24.com/admin
+https://paskola-fin24.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://aes.fr/admin
+https://aes.fr/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://crepisvision.fr/admin
+https://crepisvision.fr/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://lally-avocat.com/admin
+https://lally-avocat.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=71%
+https://synaptek.be/admin
+https://synaptek.be/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://dobrzeciewidziec.com.pl/admin
+https://dobrzeciewidziec.com.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://mtomczak.pl/admin
+https://mtomczak.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=71%
+https://shopping-market.com/admin
+https://shopping-market.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://partner1xbet.com/admin
+https://partner1xbet.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://crac-informatique.com/admin
+https://crac-informatique.com/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=2 errors=0 dominant=22%
+https://castel-comix.fr/admin
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://zs.ketrzyn.pl/admin
+https://zs.ketrzyn.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=1 errors=0 dominant=11%
+https://poilspaillettes.be/admin.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://acometbtp.com/admin
+https://acometbtp.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://francais-express.fr/admin
+https://francais-express.fr/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+http://aoyo.design/admin
+http://aoyo.design/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://katiabazile.com/admin
+https://katiabazile.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://occaz18.fr/admin
+https://occaz18.fr/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://lamo07.fr/admin
+https://lamo07.fr/admin/
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=33%
+https://jesusreformas.com/admin
+https://jesusreformas.com/admin/
+
+#   total=8 wildcard=7 redirect_root=0 weak=0 errors=1 dominant=100%
+https://esde.com.pl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://simonemasoni.com/admin
+https://simonemasoni.com/admin/
+
+#   total=9 wildcard=0 redirect_root=0 weak=6 errors=0 dominant=33%
+https://dg-school.re/admin
+https://dg-school.re/admin.php
+https://dg-school.re/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://ikiemi.com/admin
+https://ikiemi.com/admin.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://zrodla-strwiaza.pl/admin
+https://zrodla-strwiaza.pl/admin/
+
+#   total=8 wildcard=6 redirect_root=0 weak=0 errors=1 dominant=67%
+https://cefoperco.org/admin
+https://cefoperco.org/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://autocaravanasveleta.com/admin
+https://autocaravanasveleta.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://cccdistribution.fr/admin
+https://cccdistribution.fr/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://badania-gospodarcze.pl/admin
+https://badania-gospodarcze.pl/admin/
+
+#   total=9 wildcard=5 redirect_root=0 weak=3 errors=0 dominant=33%
+https://compsjid.ma/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://adedtogo.org/admin
+https://adedtogo.org/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://syance-solar.com/admin
+https://syance-solar.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://garagegarage.pl/admin
+https://garagegarage.pl/admin/
+
+#   total=8 wildcard=6 redirect_root=0 weak=0 errors=1 dominant=25%
+https://mcimali.com/admin
+https://mcimali.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://jvminvest.com/admin
+https://jvminvest.com/admin/
+
+#   total=3 wildcard=2 redirect_root=0 weak=0 errors=6 dominant=33%
+https://lacanau-tous-travaux-bois.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=71%
+https://location-vacances-beziers-34.com/admin
+https://location-vacances-beziers-34.com/admin/
+
+#   total=9 wildcard=4 redirect_root=0 weak=2 errors=0 dominant=20%
+https://aristocrate-bj.com/admin
+https://aristocrate-bj.com/admin/
+https://aristocrate-bj.com/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://emprintburkina.com/admin
+https://emprintburkina.com/admin/
+
+#   total=1 wildcard=0 redirect_root=0 weak=0 errors=8 dominant=100%
+https://spla-edu.com/admin/
+
+#   total=5 wildcard=4 redirect_root=0 weak=0 errors=4 dominant=75%
+https://bassindumono.org/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://zk-globalservices.net/admin
+https://zk-globalservices.net/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://lamontagnequichante.fr/admin
+https://lamontagnequichante.fr/admin/
+
+#   total=8 wildcard=6 redirect_root=0 weak=0 errors=1 dominant=25%
+https://anadolucinarlaripartisi.org/admin
+https://anadolucinarlaripartisi.org/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://clcasselardit.org/admin
+https://clcasselardit.org/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://koorisinter.com/admin
+https://koorisinter.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://ap-architecture.fr/admin
+https://ap-architecture.fr/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://elefestivaldadiake.com/admin
+https://elefestivaldadiake.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://centre-enseignements-bibliques.com/admin
+https://centre-enseignements-bibliques.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://cydelec.fr/admin
+https://cydelec.fr/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://iccon-ci.com/admin
+https://iccon-ci.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://baobabpresse.info/admin
+https://baobabpresse.info/admin/
+
+#   total=7 wildcard=6 redirect_root=0 weak=0 errors=2 dominant=100%
+https://okouebuildinggroup.com/admin
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=33%
+https://bastaro-pixnfly.com/admin
+https://bastaro-pixnfly.com/admin/
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=33%
+https://genoacompass.com/admin
+https://genoacompass.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://helios-education-canine.fr/admin
+https://helios-education-canine.fr/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://kwelasarl.com/admin
+https://kwelasarl.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://dumetmpi.fr/admin
+https://dumetmpi.fr/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://melgueilservices.fr/admin
+https://melgueilservices.fr/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://africa-bright.com/admin
+https://africa-bright.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://numerologbg.com/admin
+https://numerologbg.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://savainterior.com/admin
+https://savainterior.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://ajpalu.fr/admin
+https://ajpalu.fr/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://dtp-delente.fr/admin
+https://dtp-delente.fr/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://sandstonemarket.vip/admin
+https://sandstonemarket.vip/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://steelpistonsgarage.com/admin
+https://steelpistonsgarage.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=60%
+https://see.clinic/admin
+https://see.clinic/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=44%
+https://freeflowplumbing.com.au/admin
+https://freeflowplumbing.com.au/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=44%
+https://dralameda.co.uk/admin
+https://dralameda.co.uk/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=56%
+https://cavero.site/admin
+https://cavero.site/admin/
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=60%
+https://plateenergy.com/admin
+https://plateenergy.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://pharmacieafricaine.com/admin
+https://pharmacieafricaine.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://gadgetradar.net/admin
+https://gadgetradar.net/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=67%
+https://skinglowbeauty.shop/admin
+https://skinglowbeauty.shop/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=22%
+https://serviceapt.com.ng/admin
+https://serviceapt.com.ng/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://ysnnoir.com/admin
+https://ysnnoir.com/admin/
+
+#   total=9 wildcard=5 redirect_root=0 weak=0 errors=0 dominant=33%
+https://ecomwithshayan.com/admin/
+
+#   total=9 wildcard=0 redirect_root=0 weak=3 errors=0 dominant=40%
+https://hcauditores.com.co/admin
+https://hcauditores.com.co/admin/
+
+#   total=9 wildcard=3 redirect_root=0 weak=0 errors=0 dominant=83%
+https://shopbestdealitems.com/admin
+
+#   total=9 wildcard=0 redirect_root=0 weak=0 errors=0 dominant=89%
+https://latentworld.com/admin
+
+#   total=9 wildcard=0 redirect_root=0 weak=1 errors=0 dominant=50%
+https://movewellguide.co.uk/admin
+
+#   total=9 wildcard=0 redirect_root=0 weak=1 errors=0 dominant=50%
+https://debioma.cl/admin
+
+#   total=8 wildcard=0 redirect_root=0 weak=1 errors=1 dominant=50%
+https://boonmelottoly.com/admin/
+
+#   total=7 wildcard=0 redirect_root=0 weak=0 errors=2 dominant=100%
+https://madhubaniarts.com/admin/
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=33%
+https://healthcarerequest.com.au/admin
+https://healthcarerequest.com.au/admin/
+
+#   total=8 wildcard=6 redirect_root=0 weak=0 errors=1 dominant=25%
+https://ustinkompaniets.com/admin
+https://ustinkompaniets.com/admin/
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=43%
+https://canganews.com/admin
+https://canganews.com/admin/
+
+#   total=8 wildcard=7 redirect_root=0 weak=0 errors=1 dominant=100%
+https://iprocom.ru/admin/
+
+#   total=8 wildcard=7 redirect_root=0 weak=0 errors=1 dominant=12%
+https://go2kili.com/admin/
+
+#   total=6 wildcard=5 redirect_root=0 weak=0 errors=3 dominant=100%
+https://findmanagement.ru/admin.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://mmsystemscorp.com/admin
+https://mmsystemscorp.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://mybackofficeadminagency.co/admin
+https://mybackofficeadminagency.co/admin/
+
+#   total=8 wildcard=6 redirect_root=0 weak=0 errors=1 dominant=100%
+https://shopinghot.com/admin
+https://shopinghot.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://blacksheepbookery.com/admin
+https://blacksheepbookery.com/admin/
+
+#   total=9 wildcard=0 redirect_root=0 weak=2 errors=0 dominant=11%
+https://oklafan.com/admin
+https://oklafan.com/admin.php
+https://oklafan.com/admin/
+https://oklafan.com/admin/login.php
+https://oklafan.com/admin_login.php
+https://oklafan.com/backend
+https://oklafan.com/backend/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://clarendoncompanies.com/admin
+https://clarendoncompanies.com/admin/
+
+#   total=9 wildcard=5 redirect_root=0 weak=2 errors=0 dominant=50%
+https://mayora-mayora.com/admin
+https://mayora-mayora.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://hungryblues.net/admin
+https://hungryblues.net/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=2 errors=0 dominant=33%
+https://submissiveinseattle.com/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://pasclassic.net/admin
+https://pasclassic.net/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://bueadvisors.com/admin
+https://bueadvisors.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://tpsportfolio.com/admin
+https://tpsportfolio.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://kezune.com/admin
+https://kezune.com/admin/
+
+#   total=9 wildcard=5 redirect_root=0 weak=2 errors=0 dominant=22%
+https://yetda.com/admin
+https://yetda.com/admin/
+
+#   total=7 wildcard=6 redirect_root=0 weak=0 errors=2 dominant=14%
+https://piling-technologies.com/admin.php
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+https://nekrassov-viktor.com/admin
+https://nekrassov-viktor.com/admin/
+https://nekrassov-viktor.com/admin/login.php
+
+#   total=6 wildcard=5 redirect_root=0 weak=0 errors=3 dominant=33%
+https://kanto-oil.co.jp/admin.php
+
+#   total=8 wildcard=7 redirect_root=0 weak=0 errors=1 dominant=12%
+https://roadman.co.jp/admin.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://leonchase.com/admin
+https://leonchase.com/admin/
+
+#   total=9 wildcard=0 redirect_root=7 weak=0 errors=0 dominant=22%
+https://go-abroad.com.ua/admin
+https://go-abroad.com.ua/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=44%
+https://molecularsac.com/admin
+https://molecularsac.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://azseniorsupport.com/admin
+https://azseniorsupport.com/admin/
+
+#   total=9 wildcard=5 redirect_root=0 weak=0 errors=0 dominant=75%
+https://galantpol.in.ua/admin
+https://galantpol.in.ua/admin.php
+https://galantpol.in.ua/admin/
+https://galantpol.in.ua/admin/login.php
+
+#   total=9 wildcard=0 redirect_root=4 weak=2 errors=0 dominant=60%
+https://finder.in.ua/admin
+https://finder.in.ua/admin/
+https://finder.in.ua/admin/login.php
+
+#   total=9 wildcard=5 redirect_root=0 weak=0 errors=0 dominant=75%
+https://galantpol.com.ua/admin
+https://galantpol.com.ua/admin.php
+https://galantpol.com.ua/admin/
+https://galantpol.com.ua/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=56%
+https://rootfolia.com/admin
+https://rootfolia.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://experion-noida.info/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=44%
+https://thecosmicnewsletter.com/admin
+https://thecosmicnewsletter.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=44%
+https://jawedhabibdilsukhnagar.com/admin
+https://jawedhabibdilsukhnagar.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=60%
+https://mobilemechaniccoloradosprings.com/admin
+https://mobilemechaniccoloradosprings.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://thecatofozmassage.com/admin
+https://thecatofozmassage.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://sahaebp.com/admin
+https://sahaebp.com/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+https://elkivrn.ru/admin
+https://elkivrn.ru/admin/
+https://elkivrn.ru/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://proplaner.ru/admin
+https://proplaner.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://hobby-kiosk.ru/admin
+https://hobby-kiosk.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://tim-grp.ru/admin
+https://tim-grp.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+https://meranti-okna.ru/admin
+https://meranti-okna.ru/admin/
+https://meranti-okna.ru/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://chameleonlife.com/admin
+https://chameleonlife.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=60%
+https://byepumkinpodcast.com/admin
+https://byepumkinpodcast.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=1 errors=0 dominant=50%
+https://emrssagbara.org.in/admin_login.php
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+https://art-football.ru/admin
+https://art-football.ru/admin/
+https://art-football.ru/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://tracktorbowling.ru/admin
+https://tracktorbowling.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://klinika-alternativa.ru/admin
+https://klinika-alternativa.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://raft-tour.kz/admin
+https://raft-tour.kz/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=2 errors=0 dominant=67%
+https://xn----7sbqfpkmgsatfc7i.xn--80asehdb/admin.php
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+https://lifestylepilates.ru/admin
+https://lifestylepilates.ru/admin/
+https://lifestylepilates.ru/admin/login.php
+
+#   total=9 wildcard=0 redirect_root=0 weak=7 errors=0 dominant=22%
+https://kartashevaclinic.com/admin
+https://kartashevaclinic.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://rukolba.ru/admin
+https://rukolba.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://modniytextil.ru/admin
+https://modniytextil.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://safond.ru/admin
+https://safond.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+https://art-football.com/admin
+https://art-football.com/admin/
+https://art-football.com/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://neuro-hub.ru/admin
+https://neuro-hub.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+https://globus-kolomna.ru/admin
+https://globus-kolomna.ru/admin/
+https://globus-kolomna.ru/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://nick-stroy.ru/admin
+https://nick-stroy.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://delo-resurs.ru/admin
+https://delo-resurs.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://staff-prime.ru/admin
+https://staff-prime.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=2 errors=0 dominant=33%
+https://reklama-doka.ru/admin
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://qhyccd.ru/admin
+https://qhyccd.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=1 errors=0 dominant=22%
+https://gusevaphoto.com/admin
+https://gusevaphoto.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://merch-up.ru/admin
+https://merch-up.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://spec-order.ru/admin
+https://spec-order.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://basket58.ru/admin
+https://basket58.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://balnpp-auto.ru/admin
+https://balnpp-auto.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://arirmaps.ru/admin
+https://arirmaps.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://electrotechlab.ru/admin
+https://electrotechlab.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+https://bitplatform.ru/admin
+https://bitplatform.ru/admin/
+https://bitplatform.ru/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://roksbi.com/admin
+https://roksbi.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://rostok-nadezhdy.ru/admin
+https://rostok-nadezhdy.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://praim-g.ru/admin
+https://praim-g.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=2 errors=0 dominant=67%
+https://xn--g1acgf4fm.xn--p1ai/admin.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://podflagomdobra.ru/admin
+https://podflagomdobra.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://tatyanakalmykova.ru/admin
+https://tatyanakalmykova.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+https://xn----7sbbd6ahdo0a9ag5c.xn--p1ai/admin
+https://xn----7sbbd6ahdo0a9ag5c.xn--p1ai/admin/
+https://xn----7sbbd6ahdo0a9ag5c.xn--p1ai/admin/login.php
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=60%
+https://pasport.az/admin
+https://pasport.az/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://2ksport.ru/admin
+https://2ksport.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://gorod-magazine.ru/admin
+https://gorod-magazine.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://sfera-us.ru/admin
+https://sfera-us.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://raftlayer-ekb.ru/admin
+https://raftlayer-ekb.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://zapoved.ru/admin
+https://zapoved.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://spilval.ru/admin
+https://spilval.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=1 errors=0 dominant=22%
+https://veronika2009.ru/admin
+https://veronika2009.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+https://bolary.ru/admin
+https://bolary.ru/admin/
+https://bolary.ru/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://fireshow.ru/admin
+https://fireshow.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://agency-personal.ru/admin
+https://agency-personal.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=33%
+https://ffr-futsal.ru/admin
+https://ffr-futsal.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://volleyball32.ru/admin
+https://volleyball32.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+https://ikao-atom.ru/admin
+https://ikao-atom.ru/admin/
+https://ikao-atom.ru/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://mystar.ru/admin
+https://mystar.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://stackan.ru/admin
+https://stackan.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://apsc.ru/admin
+https://apsc.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://mfmsport.ru/admin
+https://mfmsport.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://mazaycom.ru/admin
+https://mazaycom.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=33%
+https://vipholidayphoto.com/admin
+https://vipholidayphoto.com/admin/
+https://vipholidayphoto.com/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://akio.ru/admin
+https://akio.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=2 errors=0 dominant=11%
+https://zephyrlegion.com/admin
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://tatar.run/admin
+https://tatar.run/admin/
+
+#   total=9 wildcard=5 redirect_root=0 weak=3 errors=0 dominant=75%
+https://autostatpro.com/admin
+
+#   total=8 wildcard=6 redirect_root=0 weak=0 errors=1 dominant=100%
+https://ateliegora.com/admin
+https://ateliegora.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://vip-stroitelstvo.ru/admin
+https://vip-stroitelstvo.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=33%
+https://georgianfestival.com/admin
+https://georgianfestival.com/admin/
+https://georgianfestival.com/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://hotelescortsamsterdam.nl/admin
+https://hotelescortsamsterdam.nl/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://gallergrindar.net/admin
+https://gallergrindar.net/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://beachcrossvilla.com/admin
+https://beachcrossvilla.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=50%
+https://fateme-hosseini.ir/admin
+https://fateme-hosseini.ir/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://hannonrecipes.com/admin
+https://hannonrecipes.com/admin/
+
+#   total=3 wildcard=0 redirect_root=0 weak=0 errors=6 dominant=33%
+https://tekesang.ir/admin
+https://tekesang.ir/admin/
+https://tekesang.ir/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=11%
+https://levobit.ro/admin
+https://levobit.ro/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://imppartner.ru/admin
+https://imppartner.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://evropeiskayaoptika.ru/admin
+https://evropeiskayaoptika.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://mehrscore.ir/admin
+https://mehrscore.ir/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://eueu.pro/admin
+https://eueu.pro/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://fileyabee.ir/admin
+https://fileyabee.ir/admin/
+
+#   total=7 wildcard=2 redirect_root=0 weak=3 errors=2 dominant=29%
+https://dralialipour.ir/admin
+https://dralialipour.ir/admin/
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=22%
+https://markaziog.com/admin
+https://markaziog.com/admin/
+
+#   total=3 wildcard=0 redirect_root=0 weak=0 errors=6 dominant=33%
+https://kalastation.ir/admin
+https://kalastation.ir/admin/
+https://kalastation.ir/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://webwork.ru/admin
+https://webwork.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://epoxyfam.com/admin
+https://epoxyfam.com/admin/
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://amlaksanati.com/cp
+https://amlaksanati.com/cp/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://vimpel13.ru/admin
+https://vimpel13.ru/admin/
+
+#   total=9 wildcard=4 redirect_root=0 weak=0 errors=0 dominant=56%
+https://pinersi.com/admin
+https://pinersi.com/admin.php
+https://pinersi.com/admin/
+https://pinersi.com/admin/login.php
+https://pinersi.com/admin_login.php
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://subexpay.com/admin
+https://subexpay.com/admin/
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=50%
+https://ahooraab.com/admin
+https://ahooraab.com/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=33%
+https://drabdolrahimi.ir/admin
+https://drabdolrahimi.ir/admin/
+https://drabdolrahimi.ir/admin/login.php
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://nahjolbalaqeiha.ir/admin
+https://nahjolbalaqeiha.ir/admin/
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=50%
+https://alikhabari.ir/admin
+https://alikhabari.ir/admin/
+
+#   total=3 wildcard=0 redirect_root=0 weak=0 errors=6 dominant=33%
+https://tkat.ir/admin
+https://tkat.ir/admin/
+https://tkat.ir/admin/login.php
+
+#   total=7 wildcard=2 redirect_root=0 weak=3 errors=2 dominant=29%
+https://drmojtabayousefi.ir/admin
+https://drmojtabayousefi.ir/admin/
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=33%
+https://tihoopharma.com/admin
+https://tihoopharma.com/admin/
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://lahijanfootball.ir/admin
+https://lahijanfootball.ir/admin/
+
+#   total=7 wildcard=2 redirect_root=0 weak=3 errors=2 dominant=29%
+https://dr-fereshte-sheykholeslami.ir/admin
+https://dr-fereshte-sheykholeslami.ir/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+https://hooshamarket.com/admin
+https://hooshamarket.com/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=22%
+https://cando.cam/admin
+https://cando.cam/admin/
+https://cando.cam/admin/login.php
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://ariansima.com/admin
+https://ariansima.com/admin/
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://dayuntruckzarand.com/admin
+https://dayuntruckzarand.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=44%
+https://samsungservice-home.com/admin
+https://samsungservice-home.com/admin/
+
+#   total=8 wildcard=7 redirect_root=0 weak=0 errors=1 dominant=12%
+https://vionahouse.ir/admin/
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://packen.co/admin
+https://packen.co/admin/
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://nasimparts.ir/admin
+https://nasimparts.ir/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=0 errors=0 dominant=100%
+https://docuverse.ir/admin
+https://docuverse.ir/admin/
+https://docuverse.ir/admin/login.php
+
+#   total=9 wildcard=4 redirect_root=0 weak=3 errors=0 dominant=60%
+https://panelmahabadi.com/admin
+https://panelmahabadi.com/admin/
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://aryaplastpars.com/admin
+https://aryaplastpars.com/admin/
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://ardeschir.com/admin
+https://ardeschir.com/admin/
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://hamyad.co/admin
+https://hamyad.co/admin/
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://resinmal.ir/admin
+https://resinmal.ir/admin/
+
+#   total=3 wildcard=0 redirect_root=0 weak=0 errors=6 dominant=100%
+https://glassno.com/admin
+https://glassno.com/admin/
+https://glassno.com/admin/login.php
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://etemadgilan.ir/admin
+https://etemadgilan.ir/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=60%
+https://mosotel.com/admin
+https://mosotel.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+http://7limonov.ru/admin
+http://7limonov.ru/admin/
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://darvishoil.ir/admin
+https://darvishoil.ir/admin/
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://ani-turkiye.ir/admin
+https://ani-turkiye.ir/admin/
+
+#   total=9 wildcard=8 redirect_root=0 weak=0 errors=0 dominant=100%
+http://triton-prog.ru/admin.php
+
+#   total=9 wildcard=6 redirect_root=0 weak=1 errors=0 dominant=67%
+http://fish-technology.ru/admin
+http://fish-technology.ru/admin/
+
+#   total=2 wildcard=0 redirect_root=0 weak=0 errors=7 dominant=100%
+https://milanlady.com/admin
+https://milanlady.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=22%
+http://agronn.ru/admin
+http://agronn.ru/admin/
+
+#   total=9 wildcard=6 redirect_root=0 weak=2 errors=0 dominant=67%
+https://steklostar.ru/admin.php
+
+#   total=3 wildcard=0 redirect_root=0 weak=0 errors=6 dominant=100%
+https://iran-plaza.ir/admin
+https://iran-plaza.ir/admin/
+https://iran-plaza.ir/admin/login.php
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+http://pri-tochka.ru/admin
+http://pri-tochka.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+https://vanayagrafikaprintshop.com/admin
+https://vanayagrafikaprintshop.com/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=100%
+http://mult-servis.ru/admin
+http://mult-servis.ru/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=56%
+https://luzmaria.mx/admin
+https://luzmaria.mx/admin/
+
+#   total=9 wildcard=7 redirect_root=0 weak=0 errors=0 dominant=44%
+https://jewelsofwall.com/admin
+https://jewelsofwall.com/admin/
+
