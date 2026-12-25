@@ -96,6 +96,20 @@ class S4FormInventory(BaseStage):
                             elif inp.tag == "textarea":
                                 val = inp.text()
                             data_fields[name] = val
+                        # P10-1: tombol submit ikut dikirim. Banyak handler PHP
+                        # mensyaratkan isset($_POST['save']) sebelum memproses
+                        # upload; tanpa ini POST berbalas 200 halaman form dan
+                        # handler tidak pernah jalan (false NO-GO).
+                        for btn in form.css("button"):
+                            bn = btn.attributes.get("name")
+                            if not bn or bn in data_fields:
+                                continue
+                            bv = btn.attributes.get("value")
+                            data_fields[bn] = bv if bv else "submit"
+                        for sub in form.css("input[type='submit'], input[type='button']"):
+                            bn = sub.attributes.get("name")
+                            if bn and bn not in data_fields:
+                                data_fields[bn] = sub.attributes.get("value") or "submit"
                         for inp in file_inputs:
                             field_name = inp.attributes.get("name")
                             if field_name:

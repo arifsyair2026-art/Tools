@@ -8,6 +8,18 @@ targets:
     password_env: "DVWA_PASSWORD" 
     role: "admin"
 
+  velavan:
+    name: "Velavan Pattasu Kadai"
+    base_url: "https://velavanpattasukadai.com"
+    login_url: "https://velavanpattasukadai.com/admin"
+    upload_url: ""
+    username: "admin"
+    password_env: "VELAVAN_PASSWORD"
+    role: "admin"
+    headers:
+      User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+      Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+
 site_automation_01:
   name: "Website Konten AI"
   base_url: "https://contohdomain.com"

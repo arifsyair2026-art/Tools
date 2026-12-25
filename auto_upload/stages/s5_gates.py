@@ -1,5 +1,6 @@
 # stages/s5_gates.py
 import random
+import re
 import string
 from core.stage import BaseStage
 from core.context import ScanContext
@@ -92,6 +93,50 @@ class S5Gates(BaseStage):
 
             ok_tags = [t for t, (u, fn, st) in written.items() if u]
             if not ok_tags:
+                # P10-6: kontrol .jpg — bedakan "form mati" dari "form writable
+                # tapi ekstensi .php dibatasi whitelist". Kontrol TIDAK mengisi
+                # gates (tidak mengubah keputusan NO-GO), hanya bukti + pesan.
+                ctrl_name = f"mctrl{tok}.jpg"
+                req_count += 1
+                try:
+                    blob = jpeg_bytes()
+                    res_c = ctx.client.post(
+                        action_url,
+                        files={field_name: (ctrl_name, blob, "image/jpeg")},
+                        data=data_fields,
+                    )
+                    record_status(ctx, res_c.status_code)
+                    c_url, c_fn = locate_stored_file(
+                        ctx, res_c, ctrl_name, blob,
+                        action_url=action_url, strict=False,
+                        before_snapshot=before, pages=pages
+                    )
+                    if c_url:
+                        ctx.phpinfo.setdefault("control_probe", {})[action_url] = c_url
+                        ctx.attempts.append({
+                            "kind": "control",
+                            "filename": c_fn or ctrl_name,
+                            "posted_to": action_url,
+                            "url": c_url,
+                            "marker": "control-jpg",
+                            "status": res_c.status_code,
+                        })
+                        print(f"         [~] KONTROL .jpg TERSIMPAN: {c_url}")
+                        print("         -> form WRITABLE; .php/.a1b2 ditolak = ekstensi dibatasi")
+                    else:
+                        # P10-7: handler yang me-rename file (slug+nama+timestamp)
+                        # tidak bisa dilacak lewat nama kiriman. Kalau respons
+                        # menyatakan sukses, itu bukti handler MENJALANKAN
+                        # multipart kita — beda dengan "form mati".
+                        blob_txt = " ".join([str(res_c.url or ""), (res_c.text or "")[:3000]])
+                        if re.search(r"(?i)(success|added|updated|saved|berhasil|Msg=)", blob_txt):
+                            ctx.phpinfo.setdefault("control_unverified", {})[action_url] = str(res_c.url)
+                            print("         [~] KONTROL .jpg: respons sukses TAPI file tidak terlacak")
+                            print("         -> handler aktif & me-rename file; ekstensi .php tetap ditolak")
+                        else:
+                            print("         [~] KONTROL .jpg juga tidak tersimpan -> form tidak writable")
+                except Exception as e:
+                    print(f"         [!] Kontrol .jpg gagal: {e}")
                 print("         [X] G-C GAGAL: tidak ada file probe yang tersimpan. Lanjut form berikutnya...")
                 continue
 
@@ -112,7 +157,22 @@ class S5Gates(BaseStage):
             print(f"         [v] G-C LOLOS: file probe tersimpan ({len(ctx.usable_forms)} form layak).")
 
         if not ctx.active_form:
-            print("      [X] Semua form ditolak atau tidak writable.")
+            ctrl = ctx.phpinfo.get("control_probe") or {}
+            ctrl_unv = ctx.phpinfo.get("control_unverified") or {}
+            if ctrl:
+                print(f"      [X] WRITABLE tapi ekstensi dibatasi: kontrol .jpg tersimpan di {len(ctrl)} form; .php/.a1b2 ditolak whitelist.")
+                ctx.evidence.append(
+                    f"Form writable (kontrol .jpg tersimpan di {len(ctrl)} form), "
+                    ".php ditolak whitelist ekstensi"
+                )
+            elif ctrl_unv:
+                print(f"      [X] Form AKTIF (kontrol .jpg dibalas sukses di {len(ctrl_unv)} form, file di-rename) tapi .php ditolak.")
+                ctx.evidence.append(
+                    f"Form aktif: kontrol .jpg dapat respons sukses di {len(ctrl_unv)} form "
+                    "(file di-rename handler, tak terlacak); .php ditolak whitelist ekstensi"
+                )
+            else:
+                print("      [X] Semua form ditolak atau tidak writable.")
+                ctx.evidence.append("Semua form ditolak atau direktori tidak writable")
             ctx.verdict = "NO-GO"
-            ctx.evidence.append("Semua form ditolak atau direktori tidak writable")
             ctx.aborted = True

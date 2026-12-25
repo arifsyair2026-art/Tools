@@ -31,9 +31,15 @@ class S2Auth(BaseStage):
             ctx.aborted = True
             return
 
+        # P10-2: custom_headers yang memuat User-Agent MENIMPA user_agent=
+        # (headers.update(custom_headers) di get_advanced_client). Cookie wall
+        # terikat UA yang menembusnya -> UA beda = wall balik seketika.
+        hdrs = dict(ctx.target.headers or {})
+        if browser_data.get("user_agent"):
+            hdrs = {k: v for k, v in hdrs.items() if k.lower() != "user-agent"}
         ctx.client = get_advanced_client(
             base_url=str(ctx.target.base_url),
-            custom_headers=ctx.target.headers,
+            custom_headers=hdrs,
             user_agent=browser_data.get("user_agent") or None,
         )
         for k, v in (browser_data.get("cookies") or {}).items():

@@ -63,7 +63,11 @@ def record_status(ctx, status_code):
         ctx.aborted = True
 
 
-MAX_REQUESTS_PER_STAGE = {3: 40, 4: 120, 5: 30, 7: 80, 9: 70}
+# P10-5: cap 9 dinaikkan 70 -> 200 karena sekarang GET pencarian
+# (_find_uploaded_url: probe dir buta) ikut dihitung dalam budget.
+# P10-6: cap 5 dinaikkan 30 -> 60 karena tiap form kini mengirim 3 probe
+# MIME + 1 kontrol .jpg (4 request/form).
+MAX_REQUESTS_PER_STAGE = {3: 40, 4: 120, 5: 60, 7: 80, 9: 200}
 
 def stage_budget_ok(ctx, stage_no, used):
     cap = MAX_REQUESTS_PER_STAGE.get(stage_no, 50)
