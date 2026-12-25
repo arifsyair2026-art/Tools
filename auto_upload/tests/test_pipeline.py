@@ -128,3 +128,64 @@ def test_wall_rearm_blocks_after_resolve_fail(run_pipeline_on_mock):
     ctx = run_pipeline_on_mock(app)
     assert ctx.verdict == "BLOCKED_WALL"
     assert ctx.phpinfo.get("js_wall") is True
+
+def test_browser_wall_login_ok(run_pipeline_on_mock):
+    from tests.fixtures.mock_wall_browser import app
+    ctx = run_pipeline_on_mock(
+        app,
+        login_path="/login",
+        browser_result={
+            "status": "ok",
+            "cookies": {"auth": "1"},
+            "user_agent": "Mozilla/5.0 Test",
+            "final_url": "__BASE__/dashboard",
+        },
+    )
+    assert ctx.phpinfo.get("js_wall") is True
+    assert ctx.is_authenticated is True
+    assert (ctx.panel_url or "").endswith("/dashboard")
+
+
+def test_looks_uploader_wall_not_matched():
+    from stages.s9_bypass import _looks_uploader
+    wall = (
+        '<html><head><title>One moment, please...</title></head>'
+        '<body>wssplashchk <a href="/kcfinder/browse.php">/kcfinder/browse.php</a>'
+        '</body></html>'
+    )
+    assert _looks_uploader(wall) is False
+
+
+def test_bypass_include_b2(run_pipeline_on_mock):
+    from tests.fixtures.mock_bypass_include import app
+    ctx = run_pipeline_on_mock(app)
+    assert ctx.verdict == "RCE", f"verdict={ctx.verdict} ev={ctx.evidence}"
+    hits = ctx.phpinfo.get("bypass", {}).get("hits", [])
+    assert any(h.get("label", "").startswith("B2") for h in hits), hits
+
+def test_auth_failed_zero_orphan_requests(run_pipeline_on_mock):
+    from tests.fixtures import mock_wall
+    mock_wall.HITS.clear()
+    ctx = run_pipeline_on_mock(mock_wall.app)
+    assert ctx.verdict in ("AUTH_FAILED", "BLOCKED_WALL")
+
+    forbidden_prefixes = [
+        "admin/upload.php", "admin/uploader.php", "admin/up.php",
+        "admin/filemanager.php", "admin/media.php", "admin/import.php",
+        "admin/ajax_upload.php", "admin/uploadify.php", "admin/upload_image.php",
+        "admin/uploadfile.php", "admin/image_upload.php",
+        "elfinder/connector.php", "kcfinder/browse.php",
+        "kcfinder/upload.php", "ckeditor/upload.php",
+    ]
+    hits_after_auth_fail = []
+    for path, count in mock_wall.HITS.items():
+        low = path.lower().lstrip("/")
+        if any(low.startswith(pref) for pref in forbidden_prefixes):
+            hits_after_auth_fail.append((path, count))
+    assert hits_after_auth_fail == [], f"Request ke handler yatim saat auth gagal: {hits_after_auth_fail}"
+
+def test_htaccess_b4_optin(run_pipeline_on_mock):
+    from tests.fixtures.mock_htaccess_target import app
+    ctx = run_pipeline_on_mock(app, htaccess=True)
+    tried = (ctx.phpinfo.get("bypass") or {}).get("tried") or []
+    assert any(t.get("vector") == "B4" for t in tried), f"B4 tidak dicoba: {tried}"

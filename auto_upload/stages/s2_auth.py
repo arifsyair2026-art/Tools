@@ -123,7 +123,7 @@ class S2Auth(BaseStage):
                     form_action = urljoin(ctx.target.login_url, act)
                 break
         ctx.phpinfo["login_action"] = form_action
-        print(f"      -> Form action: {form_action}")
+        print(f"      -> Login endpoint dari form action: {form_action}")
 
         masked = {k: "***" if k == password_field else v for k, v in payload.items()}
         print(f"      [DEBUG] Mengirim data: {masked}")

@@ -41,7 +41,7 @@ def _looks_uploader(text: str) -> bool:
         return True
     if 'name="filedata"' in low or "name='filedata'" in low or "filedata" in low:
         return True
-    if any(k in low for k in ("connector", "elfinder", "kcfinder", "uploadify", "uploader")):
+    if "connector=" in low:
         return True
     return False
 

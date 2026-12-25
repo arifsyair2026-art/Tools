@@ -39,7 +39,16 @@ class S1Recon(BaseStage):
             ctx.phpinfo["baseline"] = response_signature(base_res)
             if is_wall_response(base_res):
                 ctx.phpinfo["js_wall"] = True
-                print("      [!] JS WALL terdeteksi di baseline. Semua 200 bukan bukti halaman ada.")
+                body = base_res.text or ""
+                title = ""
+                import re as _re
+                m = _re.search(r"<title>(.*?)</title>", body, _re.I | _re.S)
+                if m:
+                    title = m.group(1).strip()
+                size_kb = len(body) / 1024.0
+                print(f"      [!] JS WALL terdeteksi ({size_kb:.1f} KB, title='{title}')")
+                print("      -> Semua probe 200 bukan bukti direktori ada")
+                ctx.evidence.append(f"JS wall detected: {size_kb:.1f} KB, title='{title}'")
         except Exception as e:
             print(f"      [!] Baseline gagal: {e}")
             ctx.phpinfo["baseline"] = {}

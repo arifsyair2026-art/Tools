@@ -20,16 +20,21 @@ def _free_port():
 
 @pytest.fixture
 def run_pipeline_on_mock(monkeypatch):
-    monkeypatch.setattr(
-        core.browser, "solve_js_wall",
-        lambda *a, **k: {
+    browser_state = {
+        "result": {
             "cookies": {}, "user_agent": "", "status": "no-form", "final_url": ""
         }
-    )
+    }
+
+    def _fake_solve(*a, **k):
+        return dict(browser_state["result"])
+
+    monkeypatch.setattr(core.browser, "solve_js_wall", _fake_solve)
 
     def _run(flask_app, username="admin", password="password", persist=False,
              rce_recheck_wait=None, bisect_wait=None, local_file_path=None,
-             login_path="/login", via_shell=False, htaccess=False):
+             login_path="/login", via_shell=False, htaccess=False,
+             browser_result=None):
         os.environ["RCE_RECHECK_WAIT"] = str(0 if rce_recheck_wait is None else rce_recheck_wait)
         os.environ["BISECT_WAIT"] = str(0 if bisect_wait is None else bisect_wait)
         os.environ["POLITE_DELAY"] = "0"
@@ -57,6 +62,19 @@ def run_pipeline_on_mock(monkeypatch):
         threading.Thread(target=srv.serve_forever, daemon=True).start()
 
         base = f"http://127.0.0.1:{port}"
+
+        if browser_result is not None:
+            br = dict(browser_result)
+            fu = br.get("final_url") or ""
+            if fu.startswith("__BASE__"):
+                br["final_url"] = base + fu.replace("__BASE__", "")
+            browser_state["result"] = br
+        else:
+            browser_state["result"] = {
+                "cookies": {}, "user_agent": "",
+                "status": "no-form", "final_url": ""
+            }
+
         t = TargetConfig(
             name="case", base_url=base, login_url=base + login_path,
             username=username, password_env="DYNAMIC_PWD"

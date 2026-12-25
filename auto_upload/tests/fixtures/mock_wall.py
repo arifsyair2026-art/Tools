@@ -3,6 +3,8 @@ from flask import Flask, Response
 
 app = Flask(__name__)
 
+HITS = {}
+
 WALL_HTML = """<!DOCTYPE html><html><head><title>One moment, please...</title></head>
 <body>
 <script nonce="abc">setTimeout(function(){location.reload();}, 5000);</script>
@@ -11,7 +13,8 @@ WALL_HTML = """<!DOCTYPE html><html><head><title>One moment, please...</title></
 </body></html>"""
 
 
-@app.route("/", defaults={"path": ""})
+@app.route("/", defaults={"path": ""}, methods=["GET", "POST"])
 @app.route("/<path:path>", methods=["GET", "POST"])
 def everything(path):
+    HITS[path] = HITS.get(path, 0) + 1
     return Response(WALL_HTML, status=200, content_type="text/html")
