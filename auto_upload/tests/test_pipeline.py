@@ -9,7 +9,7 @@ def test_happy_path_is_rce(run_pipeline_on_mock):
 def test_login_false_positive(run_pipeline_on_mock):
     from tests.fixtures.mock_server import app
     ctx = run_pipeline_on_mock(app, username="wrong", password="wrong")
-    assert ctx.verdict in ["NO-GO", "INCONCLUSIVE"]
+    assert ctx.verdict in ["NO-GO", "INCONCLUSIVE", "AUTH_FAILED"]
 
 def test_429_is_blocked(run_pipeline_on_mock):
     from tests.fixtures.mock_429 import app
@@ -99,3 +99,32 @@ def test_static_php_is_not_rce(run_pipeline_on_mock):
     from tests.fixtures.mock_static_php import app
     ctx = run_pipeline_on_mock(app)
     assert ctx.verdict == "UPLOAD_OK_NO_EXEC"
+
+def test_wall_no_false_dirs(run_pipeline_on_mock):
+    from tests.fixtures.mock_wall import app
+    ctx = run_pipeline_on_mock(app)
+    assert ctx.phpinfo.get("js_wall") is True
+    dirs = ctx.phpinfo.get("dirs", {})
+    assert all(v != 200 for v in dirs.values())
+    assert ctx.verdict in ("AUTH_FAILED", "BLOCKED_WALL")
+
+
+def test_login_form_action_resolved(run_pipeline_on_mock):
+    from tests.fixtures.mock_login_action import app
+    ctx = run_pipeline_on_mock(app, login_path="/admin")
+    assert ctx.is_authenticated is True
+    assert "Login?Ac=Admin" in (ctx.phpinfo.get("login_action") or "")
+
+
+def test_auth_failed_stops_bypass(run_pipeline_on_mock):
+    from tests.fixtures.mock_wall import app
+    ctx = run_pipeline_on_mock(app)
+    assert ctx.verdict in ("AUTH_FAILED", "BLOCKED_WALL")
+    bypass = ctx.phpinfo.get("bypass") or {}
+    assert not bypass.get("tried")
+
+def test_wall_rearm_blocks_after_resolve_fail(run_pipeline_on_mock):
+    from tests.fixtures.mock_wall_rearm import app
+    ctx = run_pipeline_on_mock(app)
+    assert ctx.verdict == "BLOCKED_WALL"
+    assert ctx.phpinfo.get("js_wall") is True

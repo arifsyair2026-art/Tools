@@ -48,6 +48,13 @@ def generate_report(ctx: ScanContext):
         print("\n  🛑 DIBLOKIR (WAF/IP BAN).")
         print("  ⚠️  Server mengembalikan 403/429/500 berulang kali.")
         print("  💡 Tool berhenti otomatis untuk melindungi IP lo.")
+    elif ctx.verdict == "BLOCKED_WALL":
+        print("\n  🧱 JS WALL / BOT CHALLENGE.")
+        print("  ⚠️  Halaman tidak bisa dilewati (login gagal karena wall).")
+        print("  💡 Coba manual dengan browser + UA desktop, atau naikkan budget wait.")
+    elif ctx.verdict == "AUTH_FAILED":
+        print("\n  🔒 LOGIN GAGAL.")
+        print("  ⚠️  Tahap 3–9 tidak dijalankan karena sesi tidak terbentuk.")
     else:
         print("\n  ❓ Verdict belum bisa ditentukan (INCONCLUSIVE).")
 
@@ -90,6 +97,24 @@ def generate_report(ctx: ScanContext):
         "bisect": ctx.phpinfo.get("bisect"),
         "persist": ctx.phpinfo.get("persist"),
         "artifacts": arts,
+        "js_wall": bool(ctx.phpinfo.get("js_wall")),
+        "login_action": ctx.phpinfo.get("login_action"),
+        "bypass": ctx.phpinfo.get("bypass"),
+        "reason": {
+            "RCE": "rce",
+            "RCE_THEN_DELETED": "rce_then_deleted",
+            "UPLOAD_OK_NO_EXEC": "upload_ok_no_exec",
+            "NO-GO": "no_go",
+            "GO": "go",
+            "BLOCKED": "blocked",
+            "BLOCKED_WALL": "js_wall",
+            "AUTH_FAILED": "auth_failed",
+            "INCONCLUSIVE": "inconclusive",
+        }.get(ctx.verdict, "unknown"),
+        "bypass_signal": (
+            "probe" if (ctx.phpinfo.get("bypass") or {}).get("tried")
+            else ("wall" if ctx.phpinfo.get("js_wall") else "none")
+        ),
     }
 
     with open(filename, "w", encoding="utf-8") as f:

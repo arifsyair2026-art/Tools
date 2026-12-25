@@ -68,3 +68,117 @@ MAX_REQUESTS_PER_STAGE = {3: 40, 4: 120, 5: 30, 7: 80, 9: 70}
 def stage_budget_ok(ctx, stage_no, used):
     cap = MAX_REQUESTS_PER_STAGE.get(stage_no, 50)
     return used < cap and not ctx.aborted and ctx.blocked_streak < 2
+
+
+WALL_TITLE_PATTERNS = ("one moment", "just a moment", "attention required")
+WALL_BODY_MARKERS = ("wssplashchk", "wsidchk", "cf-chl", "challenge-platform")
+
+
+def is_wall_response(res) -> bool:
+    """Deteksi halaman JS wall / bot-challenge."""
+    try:
+        body = res.text or ""
+    except Exception:
+        return False
+    low = body.lower()
+    if any(p in low for p in WALL_TITLE_PATTERNS):
+        return True
+    if any(m in low for m in WALL_BODY_MARKERS):
+        return True
+    if "location.reload" in low and "settimeout" in low and 8000 <= len(body) <= 20000:
+        return True
+    return False
+
+
+def response_signature(res) -> dict:
+    import hashlib
+    body = res.content or b""
+    return {
+        "status": res.status_code,
+        "len": len(body),
+        "md5": hashlib.md5(body).hexdigest(),
+    }
+
+
+def matches_baseline(res, baseline: dict) -> bool:
+    if not baseline:
+        return False
+    sig = response_signature(res)
+    return (
+        sig["status"] == baseline.get("status")
+        and sig["len"] == baseline.get("len")
+        and sig["md5"] == baseline.get("md5")
+    )
+
+class WallAwareClient:
+    """Wrapper httpx.Client: deteksi JS wall re-arm dan re-solve maks 2x."""
+
+    MAX_RESOLVE = 2
+
+    def __init__(self, inner, ctx):
+        self._inner = inner
+        self._ctx = ctx
+
+    def __getattr__(self, item):
+        return getattr(self._inner, item)
+
+    def _resolve_count(self) -> int:
+        return int(self._ctx.phpinfo.get("wall_resolves", 0))
+
+    def _re_solve(self) -> bool:
+        if self._resolve_count() >= self.MAX_RESOLVE:
+            return False
+        from core.browser import solve_js_wall
+        print("      [~] Wall re-arm terdeteksi. Re-solve wall...")
+        try:
+            data = solve_js_wall(
+                str(self._ctx.target.login_url),
+                self._ctx.target.username,
+                self._ctx.target.password,
+            )
+        except Exception as e:
+            print(f"      [!] Re-solve error: {e}")
+            return False
+        if not data or data.get("status") != "ok":
+            return False
+        for k, v in (data.get("cookies") or {}).items():
+            self._inner.cookies.set(k, v)
+        if data.get("user_agent"):
+            self._inner.headers["User-Agent"] = data["user_agent"]
+        self._ctx.phpinfo["wall_resolves"] = self._resolve_count() + 1
+        print(f"      [v] Re-solve berhasil (#{self._ctx.phpinfo['wall_resolves']})")
+        return True
+
+    def request(self, method, url, **kwargs):
+        resp = self._inner.request(method, url, **kwargs)
+        try:
+            if is_wall_response(resp) and getattr(self._ctx, "is_authenticated", False):
+                self._ctx.phpinfo["js_wall"] = True
+                while is_wall_response(resp) and self._resolve_count() < self.MAX_RESOLVE:
+                    if not self._re_solve():
+                        break
+                    resp = self._inner.request(method, url, **kwargs)
+                if is_wall_response(resp):
+                    self._ctx.phpinfo["wall_blocked"] = True
+                    self._ctx.verdict = "BLOCKED_WALL"
+                    self._ctx.aborted = True
+        except Exception:
+            pass
+        return resp
+
+    def get(self, url, **kwargs):
+        return self.request("GET", url, **kwargs)
+
+    def post(self, url, **kwargs):
+        return self.request("POST", url, **kwargs)
+
+
+def attach_wall_guard(ctx):
+    """Bungkus ctx.client agar wall re-arm ditangani otomatis."""
+    try:
+        if isinstance(ctx.client, WallAwareClient):
+            return ctx.client
+        ctx.client = WallAwareClient(ctx.client, ctx)
+        return ctx.client
+    except Exception:
+        return ctx.client

@@ -29,7 +29,7 @@ def run_pipeline_on_mock(monkeypatch):
 
     def _run(flask_app, username="admin", password="password", persist=False,
              rce_recheck_wait=None, bisect_wait=None, local_file_path=None,
-             via_shell=False, htaccess=False):
+             login_path="/login", via_shell=False, htaccess=False):
         os.environ["RCE_RECHECK_WAIT"] = str(0 if rce_recheck_wait is None else rce_recheck_wait)
         os.environ["BISECT_WAIT"] = str(0 if bisect_wait is None else bisect_wait)
         os.environ["POLITE_DELAY"] = "0"
@@ -58,7 +58,7 @@ def run_pipeline_on_mock(monkeypatch):
 
         base = f"http://127.0.0.1:{port}"
         t = TargetConfig(
-            name="case", base_url=base, login_url=base + "/login",
+            name="case", base_url=base, login_url=base + login_path,
             username=username, password_env="DYNAMIC_PWD"
         )
         os.environ["DYNAMIC_PWD"] = password
